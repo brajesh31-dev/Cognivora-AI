@@ -23,6 +23,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Check dependency tree
         run: npm ls --all
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=moderate
       - name: Lint
         run: npm run lint
       - name: Provider conversation history formatting and preferences tests
