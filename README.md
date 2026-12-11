@@ -19,6 +19,7 @@ npm ci
 npm run dev
 npm run build
 npm run lint
+npm test
 ```
 
 The npm-generated lockfile is committed. The initial Node.js 22 Linux verification passed dependency installation, dependency-tree validation, ESLint and the production build. [Build and lint workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml) verifies subsequent revisions. Deployment is not yet claimed.
@@ -28,6 +29,9 @@ The npm-generated lockfile is committed. The initial Node.js 22 Linux verificati
 - src/App.jsx: chat workspace and request state.
 - src/components/Answers.jsx: text-only answer presentation.
 - src/services/demoProvider.js: deterministic local demonstration provider.
+- src/services/provider.js: validation, timeout, cancellation and optional same-origin backend contract.
+- tests/provider.test.js: provider behavior and security-boundary tests.
+- [Provider architecture](docs/PROVIDERS.md): integration requirements and public-demo constraints.
 - src/index.css: interface styles.
 - docs/SOURCE_AND_SECURITY.md: source and credential boundary.
 
