@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       codeql_run_id:
-        description: 'Successful exact-SHA native CodeQL Setup run ID'
+        description: 'Successful exact-SHA native CodeQL run ID'
         required: true
         type: string
       native_security_clear:
@@ -56,12 +56,12 @@ jobs:
               return json.loads(subprocess.check_output(["gh", "api", "repos/" + repo + "/" + path], text=True))
           assert re.fullmatch(r"[0-9a-f]{40}", sha) and os.environ["REVIEWED_SHA"] == sha
           assert api("git/ref/heads/main")["object"]["sha"] == sha
-          for key, expected_name in [("CI_RUN", "Build and lint"), ("CODEQL_RUN", "CodeQL Setup")]:
+          for key, expected_names in [("CI_RUN", {"Build and lint"}), ("CODEQL_RUN", {"CodeQL Setup", "Push on main"})]:
               run_id = os.environ[key]
               assert re.fullmatch(r"[0-9]+", run_id)
               run = api("actions/runs/" + run_id)
               assert run["head_sha"] == sha and run["head_branch"] == "main"
-              assert run["name"] == expected_name and run["status"] == "completed" and run["conclusion"] == "success"
+              assert run["name"] in expected_names and run["status"] == "completed" and run["conclusion"] == "success"
               jobs = api("actions/runs/" + run_id + "/jobs?per_page=100")["jobs"]
               successful = {job["name"] for job in jobs if job["conclusion"] == "success"}
               required = {"verify"} if key == "CI_RUN" else {"Analyze (javascript-typescript)", "Analyze (python)", "Analyze (actions)"}
