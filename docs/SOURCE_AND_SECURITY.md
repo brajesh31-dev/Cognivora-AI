@@ -10,11 +10,11 @@ The public implementation uses predefined replies and never transmits questions.
 
 ## Source and branding
 
-The original ZIP remains unchanged and private. The public implementation is independently authored using the same React, Vite and Tailwind stack and general question/answer workflow. It does not contain original template assets or third-party author claims. Brand and maintainer metadata are Cognivora AI and Brajesh Kumar. See LICENSE_SCOPE.md for the MIT boundary.
+The original ZIP remains unchanged and private. The public implementation is independently authored using the same React, Vite and Tailwind stack and general question/answer workflow. It does not contain original template assets or third-party author claims. Brand and maintainer metadata are Cognivora AI and Brajesh Kumar. See [license scope](../LICENSE_SCOPE.md) for the MIT boundary.
 
 ## Current verification scope
 
-The npm-generated dependency lockfile is committed; initial Node.js 22 Linux dependency checks, ESLint and the Vite production build passed. The public demo now uses a validated, timeout-bounded provider. The optional same-origin backend adapter is tested using mock responses and is not enabled in the public app. See [provider architecture](PROVIDERS.md). Browser testing and full security automation remain future verification gates. Do not claim live Gemini service or a published Pages site before verification.
+The npm-generated dependency lockfile is committed; initial Node.js 22 Linux dependency checks, ESLint and the Vite production build passed. The public demo now uses a validated, timeout-bounded provider. The optional same-origin backend adapter is tested using mock responses and is not enabled in the public app. See [provider architecture](PROVIDERS.md). The Phase 12 checkpoint passed local production Chromium regression and targeted responsive/accessibility checks: see [testing evidence](TESTING.md). Full security automation and live deployment remain future verification gates. Do not claim live Gemini service or a published Pages site before verification.
 
 ## Phase 03 completion gate
 
