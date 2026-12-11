@@ -62,7 +62,7 @@ def check(browser, url, width, height):
     expect(page.get_by_role("heading", name="What can I help you with?")).to_be_visible()
     # The prior thread is preserved, but nothing is stored before opt-in.
     assert page.evaluate("localStorage.getItem('cognivora.history.v1') === null")
-    page.get_by_role("button", name="Write code", exact=True).last.click()
+    page.locator(".history-list").get_by_role("button", name="Write code", exact=True).click()
     expect(page.locator(".turn")).to_have_count(3)
     page.get_by_role("button", name="Rename chat", exact=True).click()
     page.get_by_label("Conversation name").fill("Research workspace")
