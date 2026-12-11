@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -11,12 +11,17 @@ def check(browser, url, width, height):
     page = browser.new_page(viewport={"width": width, "height": height})
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     origin = urlsplit(url)
+    allowed_root = origin.path.rstrip("/") + "/"
     errors, foreign = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
 
     def guard(route):
         target = urlsplit(route.request.url)
-        if (target.scheme, target.netloc) != (origin.scheme, origin.netloc):
+        if ((target.scheme, target.netloc) != (origin.scheme, origin.netloc)
+                or route.request.method not in {"GET", "HEAD"}
+                or not (target.path == allowed_root or target.path.startswith(allowed_root + "assets/")
+                        or target.path in {allowed_root + "index.html", allowed_root + "favicon.svg"})
+                or target.query):
             foreign.append(route.request.url)
             route.abort()
         else:
@@ -24,7 +29,9 @@ def check(browser, url, width, height):
 
     page.route("**/*", guard)
     response = page.goto(url)
-    assert response and response.ok
+    assert response and response.ok and page.url == url
+    expect(page.locator(".mode")).to_have_text("Demo mode")
+    assert page.request.get(urljoin(url, "favicon.svg")).ok
     expect(page.get_by_role("heading", name="What can I help you with?")).to_be_visible()
     prompt = page.get_by_label("Your question")
     page.get_by_role("button", name="Write code", exact=True).click()
@@ -187,7 +194,23 @@ def check_accessibility(browser, url):
     # Targeted browser checks, not a full WCAG conformance audit.
     for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568), (667, 375)]:
         page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
-        errors = []
+        errors, foreign = [], []
+        origin = urlsplit(url)
+        root = origin.path.rstrip("/") + "/"
+
+        def guard(route):
+            target = urlsplit(route.request.url)
+            if ((target.scheme, target.netloc) != (origin.scheme, origin.netloc)
+                    or route.request.method not in {"GET", "HEAD"}
+                    or not (target.path == root or target.path.startswith(root + "assets/")
+                            or target.path in {root + "index.html", root + "favicon.svg"})
+                    or target.query):
+                foreign.append(route.request.url)
+                route.abort()
+            else:
+                route.continue_()
+
+        page.route("**/*", guard)
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url)
         expect(page.get_by_role("main")).to_have_count(1)
@@ -253,6 +276,7 @@ def check_accessibility(browser, url):
             assert min(ratios[6:]) >= 3, (theme, ratios)
         assert page.locator(".workspace").evaluate("el => matchMedia('(prefers-reduced-motion: reduce)').matches")
         assert not errors, errors
+        assert not foreign, foreign
         page.close()
         print(f"Verified responsive layout, landmarks, keyboard focus, regions and palette contrast at {width}x{height}.")
 
