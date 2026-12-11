@@ -42,3 +42,26 @@
 .clear-history{color:#f7b8c4}
 .history-body input:focus-visible,.history-panel summary:focus-visible{outline:2px solid #b6b3ff;outline-offset:2px}
 @media(max-width:680px){.sidebar{max-height:38dvh;overflow-y:auto;align-items:flex-start}.history-panel{width:100%}.history-list{max-height:90px}.history-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.history-actions button{padding:5px 3px}.history-body{gap:5px}}
+
+/* Safe response formatting and code tools */
+.message,.turn,.formatted-answer{min-width:0;max-width:100%}
+.formatted-answer{display:grid;gap:12px;margin-top:8px}
+.formatted-answer p{margin:0;white-space:pre-wrap}
+.formatted-answer h3,.formatted-answer h4,.formatted-answer h5,.formatted-answer h6{font-size:1.05rem;font-weight:700;margin:0;color:#ececf5}
+.formatted-answer ul,.formatted-answer ol{padding-left:1.6rem;margin:0;display:grid;gap:5px}
+.formatted-answer ul{list-style:disc}.formatted-answer ol{list-style:decimal}
+.formatted-answer :not(pre)>code{font-family:ui-monospace,monospace;background:#343648;padding:2px 4px;border-radius:4px;color:#d6d5ff}
+.code-block{border:1px solid #454657;border-radius:10px;overflow:hidden;background:#101119;min-width:0}
+.code-header{padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#27283a;font-size:.78rem;color:#b2b4ce}
+.code-block pre{margin:0;padding:14px;overflow:auto;max-width:100%;white-space:pre;font-size:.82rem;line-height:1.6}
+.code-block pre code{font-family:ui-monospace,monospace}
+.syntax-keyword{color:#c9a7ff}.syntax-string{color:#b8e7a3}.syntax-number{color:#ffc591}.syntax-comment{color:#9ca6bb}
+.copy-control{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:.75rem;color:#b2b4ce}
+.code-header .copy-control{margin:0}
+.copy-control button{border:1px solid #454657;background:#27283a;color:#ececf5;border-radius:6px;padding:6px 9px}
+.answer-table{overflow-x:auto;max-width:100%;border:1px solid #454657;border-radius:8px}
+.answer-table table{border-collapse:collapse;width:100%;font-size:.85rem}
+.answer-table th,.answer-table td{padding:9px;text-align:left;border-bottom:1px solid #343648}
+.answer-table th{background:#27283a}
+.answer-table tbody tr:last-child td{border-bottom:0}
+.code-block pre:focus-visible,.answer-table:focus-visible{outline:2px solid #b6b3ff;outline-offset:-2px}
