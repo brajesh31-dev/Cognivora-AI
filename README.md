@@ -54,3 +54,7 @@ Assistant replies support headings, simple emphasis, inline code, fenced code, f
 ## Prompt library and personalization
 
 Choose from 15 templates across coding, learning, writing, productivity and creativity. Search, filter and favourite templates; selecting a template fills the composer without sending it. Dark, light and system appearance and three chat text sizes are available. Settings are memory-only by default, with independent opt-in local persistence and reset. See [personalization](docs/PERSONALIZATION.md).
+
+## Accessibility and responsive layout
+
+The workspace includes a keyboard skip link, labelled controls and scroll regions, response announcements, mobile tools disclosure, adjustable themes and text sizes, reduced-motion support, and visible focus styling. See [Accessibility](ACCESSIBILITY.md) for the verification scope and known limitations.
