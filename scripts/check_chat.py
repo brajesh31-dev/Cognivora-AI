@@ -223,22 +223,32 @@ def check_accessibility(browser, url):
         page.get_by_text("Appearance and settings", exact=True).click()
         for theme in ["dark", "light"]:
             page.get_by_label("Appearance", exact=True).select_option(theme)
-            ratios = page.locator(".workspace").evaluate("""el => {
-              const style = getComputedStyle(el);
+            ratios = page.locator(".workspace").evaluate(r"""el => {
+              // Resolve actual CSS colors rather than assuming six-digit hex;
+              // the production minifier can emit short hex or named colors.
+              const probe = document.createElement('span');
+              probe.hidden = true;
+              el.appendChild(probe);
               const L = name => {
-                const hex = style.getPropertyValue(name).trim().replace('#', '');
-                const rgb = [0,2,4].map(i => parseInt(hex.slice(i,i+2),16)/255)
+                probe.style.color = 'var(' + name + ')';
+                const color = getComputedStyle(probe).color;
+                const match = color.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+                if (!match) throw Error('Unexpected computed color: ' + color);
+                const rgb = match.slice(1).map(Number).map(v => v/255)
                   .map(x => x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
                 return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
               };
               const ratio = (a,b) => (Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05);
-              return [
+              const results = [
                 ratio('--ink','--canvas'), ratio('--ink','--panel'),
                 ratio('--muted','--panel'), ratio('--accent','--panel'),
                 ratio('--ink','--raised'), ratio('--accent','--selected'),
                 ratio('--border','--panel'), ratio('--border','--raised')
               ];
+              probe.remove();
+              return results;
             }""")
+            assert all(isinstance(value, (int, float)) and value > 0 for value in ratios), ratios
             assert min(ratios[:6]) >= 4.5, (theme, ratios)
             assert min(ratios[6:]) >= 3, (theme, ratios)
         assert page.locator(".workspace").evaluate("el => matchMedia('(prefers-reduced-motion: reduce)').matches")
