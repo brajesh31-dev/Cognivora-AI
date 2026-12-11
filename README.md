@@ -272,7 +272,19 @@ Browse the [complete documentation index](docs/README.md).
 
 ## Roadmap
 
-The frontend conversation, history, formatting, personalization and targeted accessibility phases are implemented. Comprehensive technical documentation is available. Repository governance, security scanning, metadata, live Pages deployment and final release verification follow. Live generative AI is outside the approved public demonstration scope.
+The frontend conversation, history, formatting, personalization and targeted accessibility phases are implemented. Comprehensive technical documentation is available. Repository governance guidance is in place. Security scanning, metadata, live Pages deployment and final release verification follow. Live generative AI is outside the approved public demonstration scope.
+
+## Community and maintenance
+
+| Policy | Purpose |
+| --- | --- |
+| [Contributing](CONTRIBUTING.md) | Development and contribution standards |
+| [Code of conduct](CODE_OF_CONDUCT.md) | Respectful participation |
+| [Security](SECURITY.md) | Responsible vulnerability reporting |
+| [Support](SUPPORT.md) | Safe troubleshooting and help |
+| [Governance](GOVERNANCE.md) | Single-main workflow and release gates |
+| [Changelog](CHANGELOG.md) | Unreleased development record |
+| [Dependency licensing](docs/DEPENDENCY_LICENSING.md) | Distribution review and notices |
 
 ## Maintainer and license
 
