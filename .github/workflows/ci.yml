@@ -19,6 +19,11 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Scan tracked files for common credentials and private files
+        run: python scripts/check_secrets.py
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Check dependency tree
@@ -36,9 +41,8 @@ jobs:
           test -s dist/index.html
           test -s dist/favicon.svg
           test -d dist/assets
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
+          test -s dist/THIRD_PARTY_NOTICES.txt
+          python scripts/check_secrets.py --dist
       - name: Install pinned Chromium test runner
         run: |
           python -m pip install playwright==1.65.3
