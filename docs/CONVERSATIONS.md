@@ -1,6 +1,6 @@
 # Conversation engine
 
-Cognivora AI maintains a single in-memory thread of up to 100 turns. A turn contains a stable numeric ID, user prompt, assistant reply, status and safe error message. The UI subscribes to immutable snapshots through React's useSyncExternalStore. Only the predefined local demo provider is used; multiple displayed turns do not imply a context-aware model.
+Cognivora AI maintains up to 20 independent threads of up to 100 turns each. A turn contains a stable numeric ID, user prompt, assistant reply, status and safe error message. The UI subscribes to immutable snapshots through React's useSyncExternalStore. Only the predefined local demo provider is used; multiple displayed turns do not imply a context-aware model.
 
 ## Controls
 
@@ -11,9 +11,9 @@ Cognivora AI maintains a single in-memory thread of up to 100 turns. A turn cont
 | Retry response | Retry the latest stopped or failed turn without duplicating the prompt. |
 | Regenerate response | Replace the latest completed response. Deterministic demo replies may be identical. |
 | Edit latest question | Edit and resend the latest turn; earlier turns are retained unchanged. |
-| New chat | Cancel any active request and clear the in-memory thread and composer. |
+| New chat | Cancel any active request, preserve the old thread and open a new empty chat. |
 
-Editing or regeneration replaces the previous response in that turn. There is no version history, persistent storage or multiple saved chats yet. Editing older turns is intentionally disabled to avoid silently invalidating subsequent responses.
+Editing or regeneration replaces the previous response in that turn. There is no answer version history. Multiple conversations and opt-in local persistence are documented in [local history](HISTORY.md). Editing older turns is intentionally disabled to avoid silently invalidating subsequent responses.
 
 ## State and request lifecycle
 
