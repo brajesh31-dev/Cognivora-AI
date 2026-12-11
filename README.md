@@ -1,0 +1,36 @@
+# Cognivora AI
+
+**A credential-free conversational AI workspace demonstration.**
+
+Maintained by [Brajesh Kumar](https://github.com/brajesh31-dev) · [Portfolio](https://brajesh31.com)
+
+## Overview
+
+Cognivora AI is a React, Vite and Tailwind CSS chat interface inspired by the question-and-answer workflow of the supplied AI chat project. This initial public implementation is independently written. It demonstrates a question composer, an answer display and an asynchronous local demo provider without sending prompts to external services.
+
+**Demo mode is not live generative AI.** The initial provider returns predefined illustrative responses. A real model integration would require a separately configured, authenticated server-side service. Never put a model API credential in frontend JavaScript, a Vite environment variable, or a Pages artifact.
+
+## Getting started
+
+Use Node.js 22 (at least 22.12) and npm.
+
+```sh
+npm install
+npm run dev
+npm run build
+npm run lint
+```
+
+The dependency lock and build verification are planned for the next phase; deployment is not yet claimed.
+
+## Structure
+
+- src/App.jsx: chat workspace and request state.
+- src/components/Answers.jsx: text-only answer presentation.
+- src/services/demoProvider.js: deterministic local demonstration provider.
+- src/index.css: interface styles.
+- docs/SOURCE_AND_SECURITY.md: source and credential boundary.
+
+## License
+
+New eligible repository code and documentation are licensed under [MIT](LICENSE), copyright Brajesh Kumar. See [license scope](LICENSE_SCOPE.md). The supplied archive is retained separately; no ownership of third-party source or assets is claimed.
