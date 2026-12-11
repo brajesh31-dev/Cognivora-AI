@@ -25,7 +25,7 @@ jobs:
         run: npm ls --all
       - name: Lint
         run: npm run lint
-      - name: Provider and conversation tests
+      - name: Provider conversation and Markdown tests
         run: npm test
       - name: Production build
         run: npm run build
