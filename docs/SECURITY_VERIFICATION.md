@@ -30,4 +30,14 @@ Native default CodeQL setup replaces the previously unsuccessful attempt to crea
 
 Phase 15's testing and security automation implementation is complete at this checkpoint. Before deployment and release, inspect the native code-scanning alert list as well as dependency and secret alerts, resolve any outstanding findings and obtain fresh exact-revision CI and CodeQL evidence. No private supplied archive, live model key or external prompt transmission is allowed. A passing scan is not a guarantee of absence of all vulnerabilities.
 
+## Deployment hold — native CodeQL alerts #1 and #2
+
+The maintainer verified two open High findings for incomplete URL substring sanitization in scripts/check_secrets.py on the earlier deployment candidate 33527efc592a58feccd7dcd284736bbba08f69fb. That candidate is not eligible for deployment.
+
+The remediation replaces both URL substring expressions with a conservative literal-byte deny scanner. It rejects either exact provider name anywhere in artifact bytes, including deceptive hostnames, userinfo, paths and malformed input; it does not parse or accept URLs. Literal escaped DNS separators, ASCII case-insensitive matching and an additional percent-decoding pass preserve and extend the previous detection coverage. All existing credential and private-file checks are retained. This is a targeted artifact detector, not a complete URL parser or proof that arbitrary obfuscated network code is absent. The production CSP and browser network regression remain independent controls.
+
+Twelve synthetic-fixture regression tests run in CI, including former matches, case variants, misleading URLs, encoded provider names, unrelated static content, existing credential rules, private files and redacted CLI failures. No original credential was accessed. No alert dismissal, suppression, query exclusion or native scanning configuration change is used.
+
+Deployment remains on hold until fresh exact-main CI, source audit, staged artifact and native CodeQL checks pass AND GitHub confirms that both alerts are genuinely fixed, with no unresolved security findings. A successful analysis job alone does not prove alert resolution. Phase 15 security remediation is open; Phase 16 publication is blocked; Phases 17 and 18 remain pending. Do not set native_security_clear or deploy while the alert status is unresolved.
+
 See [CI](../.github/workflows/ci.yml), [credential scanner](../scripts/check_secrets.py), [notice generator](../scripts/bundle-notices.js), [dependency licensing](DEPENDENCY_LICENSING.md) and [security policy](../SECURITY.md).
