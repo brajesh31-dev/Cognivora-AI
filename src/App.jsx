@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Answers from './components/Answers.jsx'
-import { askDemo } from './services/demoProvider.js'
+import { ask, ProviderError } from './services/provider.js'
 
 export default function App() {
   const [question, setQuestion] = useState('')
@@ -23,13 +23,13 @@ export default function App() {
     const id = ++nextId.current
     setMessages(previous => [...previous, { id, role: 'user', text: prompt }])
     try {
-      const reply = await askDemo(prompt, { signal: controller.signal })
+      const reply = await ask(prompt, { signal: controller.signal })
       if (!controller.signal.aborted) {
         const answerId = ++nextId.current
         setMessages(previous => [...previous, { id: answerId, role: 'assistant', text: reply }])
       }
     } catch (err) {
-      if (err.name !== 'AbortError') setError('Unable to display the demo response. Try again.')
+      if (!controller.signal.aborted) setError(err instanceof ProviderError ? err.message : 'Unable to display the demo response. Try again.')
     } finally {
       if (active.current === controller) {
         active.current = null
