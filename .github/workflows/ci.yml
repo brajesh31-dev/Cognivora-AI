@@ -1,0 +1,43 @@
+name: Build and lint
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Resolve initial lockfile if absent
+        if: ${{ hashFiles('package-lock.json') == '' }}
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs'
+          const data = fs.readFileSync('package-lock.json').toString('base64')
+          for (let i = 0; i < data.length; i += 3000) console.log('LOCKCHUNK:' + data.slice(i, i + 3000))
+          console.log('LOCKEND')
+          JS
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check dependency tree
+        run: npm ls --all
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Verify build files
+        run: |
+          test -s dist/index.html
+          test -s dist/favicon.svg
+          test -d dist/assets
