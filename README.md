@@ -29,10 +29,12 @@ The npm-generated lockfile is committed. The initial Node.js 22 Linux verificati
 - src/App.jsx: chat workspace and keyboard/scroll controls.
 - src/services/history.js: multi-chat library, validation and optional local storage.
 - src/services/conversation.js: in-memory multi-turn state, cancellation, retry, editing and regeneration.
-- src/components/Answers.jsx: text-only answer presentation.
+- src/components/Answers.jsx: conversation rendering and message actions.
+- src/components/FormattedAnswer.jsx: safe formatted replies and copy tools.
+- src/services/markdown.js: restricted Markdown parsing and lexical highlighting.
 - src/services/demoProvider.js: deterministic local demonstration provider.
 - src/services/provider.js: validation, timeout, cancellation and optional same-origin backend contract.
-- tests/: provider and conversation behavior tests.
+- tests/: provider, conversation, history and Markdown regression tests.
 - [Provider architecture](docs/PROVIDERS.md): integration requirements and public-demo constraints.
 - src/index.css: interface styles.
 - docs/SOURCE_AND_SECURITY.md: source and credential boundary.
@@ -44,3 +46,7 @@ New eligible repository code and documentation are licensed under [MIT](LICENSE)
 ## Conversation controls
 
 Enter submits; Shift+Enter inserts a newline; Escape in the composer stops an active reply. The latest question can be edited and resent, and its answer regenerated or retried after stopping or failure. Each thread holds up to 100 turns in memory; earlier turns are preserved but cannot be edited. Regeneration uses the same deterministic demo provider, so an identical answer is expected. Manage up to 20 independent chats, search their text, rename and pin them, export individual conversations as JSON, and delete or clear them. Local persistence is off by default; enable Save chats on this device only if you want unencrypted browser storage. See [conversation behavior](docs/CONVERSATIONS.md) and [local history](docs/HISTORY.md).
+
+## Formatted responses
+
+Assistant replies support headings, simple emphasis, inline code, fenced code, flat lists and tables. Copy response copies the original Markdown; Copy code copies the exact fenced content. Selected languages receive lightweight lexical highlighting. Raw HTML, Markdown links and image syntax are inert text. No answer content is executed or fetched. See [formatting scope and limitations](docs/FORMATTING.md).
