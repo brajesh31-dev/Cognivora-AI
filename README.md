@@ -15,13 +15,13 @@ Cognivora AI is a React, Vite and Tailwind CSS chat interface inspired by the qu
 Use Node.js 22 (at least 22.12) and npm.
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run build
 npm run lint
 ```
 
-The dependency lock and build verification are planned for the next phase; deployment is not yet claimed.
+The npm-generated lockfile is committed. The initial Node.js 22 Linux verification passed dependency installation, dependency-tree validation, ESLint and the production build. [Build and lint workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml) verifies subsequent revisions. Deployment is not yet claimed.
 
 ## Structure
 
