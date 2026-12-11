@@ -5,11 +5,11 @@ const initial = () => ({ turns: [], busy: false })
 const valid = value => typeof value === 'string' && value.trim() && value.length <= MAX_PROMPT
 
 // A single in-memory thread. Request identity prevents stale or cancelled replies
-// from modifying a newer thread. Persistent multi-chat storage is a separate phase.
-export function createConversation(provider) {
-  let state = initial()
+// from modifying a newer thread. Restored turns are validated by the workspace.
+export function createConversation(provider, restoredTurns = []) {
+  let state = { turns: restoredTurns.map(turn => ({ ...turn })), busy: false }
   let active = null
-  let nextId = 0
+  let nextId = Math.max(0, ...restoredTurns.map(turn => turn.id))
   const listeners = new Set()
   function publish(next) {
     state = next
