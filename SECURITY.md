@@ -29,4 +29,4 @@ If a credential is exposed, revoke or rotate it with its provider and review usa
 
 ## Verification and releases
 
-The current CI verifies locked install, lint, unit tests, production build and local Chromium regression. Dependency vulnerability scanning, native security checks and live deployment verification remain separate release gates. A passing test suite is not a guarantee of absence of vulnerabilities. Release only cleared code and artifacts after the [governance](GOVERNANCE.md) acceptance criteria are met.
+The current CI verifies locked install, lint, unit tests, production build and local Chromium regression. Dependency vulnerability scanning and targeted source/bundle checks are integrated into CI. Native CodeQL and the maintainer's alert observations are recorded in [security verification](docs/SECURITY_VERIFICATION.md). Fresh exact-SHA review of native alerts and live deployment verification remain release gates. A passing test suite is not a guarantee of absence of vulnerabilities. Release only cleared code and artifacts after the [governance](GOVERNANCE.md) acceptance criteria are met.
