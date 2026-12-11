@@ -3,6 +3,7 @@ import argparse
 import re
 import subprocess
 from pathlib import Path
+from urllib.parse import unquote_to_bytes
 
 RULES = {
     "google credential": re.compile(rb"AIza[0-9A-Za-z_-]{35}"),
@@ -11,6 +12,23 @@ RULES = {
     "aws credential": re.compile(rb"(?:AKIA|ASIA)[A-Z0-9]{16}"),
     "model credential": re.compile(rb"sk-(?:proj-)?[A-Za-z0-9_-]{32,}"),
 }
+
+# This is a conservative artifact deny scan, not a URL allowlist or sanitizer.
+# Match literal provider names anywhere in the bytes, even in malformed URLs,
+# userinfo, longer hostnames or non-URL text. Escaped dots are literal DNS
+# separators. Case folding and one percent-decoding pass extend old coverage.
+PROVIDER_ENDPOINT = re.compile(
+    rb"(?:generativelanguage\.googleapis\.com|api\.openai\.com)",
+    re.IGNORECASE,
+)
+
+
+def has_provider_endpoint(data):
+    """Detect forbidden literal provider names without accepting any URL."""
+    if PROVIDER_ENDPOINT.search(data):
+        return True
+    return bool(PROVIDER_ENDPOINT.search(unquote_to_bytes(data)))
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -34,7 +52,7 @@ def main():
             if rule.search(data):
                 print(f"FAIL {path}: {label}")
                 failures += 1
-        if args.dist and (b"generativelanguage.googleapis.com" in data or b"api.openai.com" in data):
+        if args.dist and has_provider_endpoint(data):
             print(f"FAIL {path}: unexpected model endpoint")
             failures += 1
     print(f"Checked {len(paths)} files; {failures} findings (values not printed).")
