@@ -164,13 +164,16 @@ Cognivora-AI/
 │   ├── banner.svg
 │   ├── features.svg
 │   └── README.md
-├── docs/
-│   ├── CONVERSATIONS.md
-│   ├── FORMATTING.md
-│   ├── HISTORY.md
-│   ├── PERSONALIZATION.md
-│   ├── PROVIDERS.md
-│   └── SOURCE_AND_SECURITY.md
+├── docs/                 # User guides and engineering reference
+│   ├── README.md         # Documentation index
+│   ├── ARCHITECTURE.md
+│   ├── INTERNAL_API.md
+│   ├── DATA_FORMATS.md
+│   ├── DEVELOPMENT.md
+│   ├── TESTING.md
+│   ├── DEPLOYMENT.md
+│   ├── TROUBLESHOOTING.md
+│   └── ...
 ├── public/favicon.svg
 ├── scripts/check_chat.py
 ├── src/
@@ -235,8 +238,17 @@ For the current revision, see the [CI workflow](https://github.com/brajesh31-dev
 
 ## Documentation
 
+Browse the [complete documentation index](docs/README.md).
+
 | Guide | Focus |
 | --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Components, sequence and state ownership |
+| [Internal API](docs/INTERNAL_API.md) | Service contracts and error handling |
+| [Data formats](docs/DATA_FORMATS.md) | Versioned local storage and export |
+| [Development](docs/DEVELOPMENT.md) | Setup and maintenance |
+| [Testing](docs/TESTING.md) | Reproduction and verification evidence |
+| [Deployment](docs/DEPLOYMENT.md) | Planned static hosting and release acceptance |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Operational FAQ |
 | [Conversation engine](docs/CONVERSATIONS.md) | State transitions and controls |
 | [History](docs/HISTORY.md) | Local storage, export and deletion |
 | [Provider architecture](docs/PROVIDERS.md) | Request contract and security boundaries |
@@ -260,7 +272,7 @@ For the current revision, see the [CI workflow](https://github.com/brajesh31-dev
 
 ## Roadmap
 
-The frontend conversation, history, formatting, personalization and targeted accessibility phases are implemented. Comprehensive technical documentation, repository governance, security scanning, metadata, live Pages deployment and final release verification follow. Live generative AI is outside the approved public demonstration scope.
+The frontend conversation, history, formatting, personalization and targeted accessibility phases are implemented. Comprehensive technical documentation is available. Repository governance, security scanning, metadata, live Pages deployment and final release verification follow. Live generative AI is outside the approved public demonstration scope.
 
 ## Maintainer and license
 
