@@ -1,0 +1,37 @@
+# Cognivora AI documentation
+
+Start with the [project README](../README.md) for a capability overview and quick start. This directory documents the independently written local demonstration, not a deployed live model.
+
+## User guides
+
+| Document | Contents |
+| --- | --- |
+| [Conversation controls](CONVERSATIONS.md) | Sending, stopping, editing, retrying and regenerating |
+| [History management](HISTORY.md) | Search, pin, rename, export, delete and local saving |
+| [Formatting](FORMATTING.md) | Markdown subset, code highlighting and clipboard |
+| [Personalization](PERSONALIZATION.md) | Prompt catalog, favourites, appearance and preferences |
+| [Accessibility](../ACCESSIBILITY.md) | Keyboard, touch, responsive design and verification limitations |
+| [Troubleshooting](TROUBLESHOOTING.md) | Common problems and safe reporting |
+
+## Engineering reference
+
+| Document | Contents |
+| --- | --- |
+| [Architecture](ARCHITECTURE.md) | Component boundaries, state ownership, sequence and trust model |
+| [Internal API](INTERNAL_API.md) | JavaScript service contracts, return behavior and errors |
+| [Data formats](DATA_FORMATS.md) | Local versioned schemas, export and deletion |
+| [Provider architecture](PROVIDERS.md) | Local provider and disabled optional backend contract |
+| [Development](DEVELOPMENT.md) | Environment setup, quality loop and maintenance |
+| [Testing](TESTING.md) | Test coverage, commands and CI evidence |
+| [Deployment](DEPLOYMENT.md) | Planned Pages workflow, live acceptance and rollback |
+| [Source and security](SOURCE_AND_SECURITY.md) | Credential handling and source provenance |
+
+## Project assets and rights
+
+See the [branding guide](../assets/branding/README.md), [MIT license](../LICENSE) and [license scope](../LICENSE_SCOPE.md). Private original archives are not public release assets.
+
+## Verification status
+
+The Phase 12 checkpoint passed 56 unit tests, lint, locked production build and local Chromium regression. Consult the [CI workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml) for exact-revision results. Security scanning, live Pages and the published release are separate future gates. Documentation is not proof of deployment or complete accessibility conformance.
+
+Maintainer: Brajesh Kumar.
