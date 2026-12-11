@@ -43,17 +43,38 @@ jobs:
           test -d dist/assets
           test -s dist/THIRD_PARTY_NOTICES.txt
           python scripts/check_secrets.py --dist
+      - name: Audit exact source package
+        run: |
+          git archive --format=tar HEAD > "$RUNNER_TEMP/cognivora-source.tar"
+          python scripts/audit_source.py "$RUNNER_TEMP/cognivora-source.tar" "$GITHUB_SHA"
+          rm "$RUNNER_TEMP/cognivora-source.tar"
+      - name: Generate staged artifact revision and hashes
+        run: |
+          python scripts/verify_artifact.py create "$GITHUB_SHA"
+          python scripts/check_secrets.py --dist
       - name: Install pinned Chromium test runner
         run: |
           python -m pip install playwright==1.65.3
           python -m playwright install --with-deps chromium
-      - name: Verify local production chat in desktop and mobile Chromium
+      - name: Verify staged static Pages entry path in Chromium
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/cognivora-preview.log 2>&1 &
+          stage="$(mktemp -d)"
+          mkdir "$stage/Cognivora-AI"
+          cp -a dist/. "$stage/Cognivora-AI/"
+          python -m http.server 4173 --bind 127.0.0.1 --directory "$stage" > /tmp/cognivora-preview.log 2>&1 &
           server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
           for i in $(seq 1 40); do
-            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:4173/Cognivora-AI/ >/dev/null; then break; fi
             sleep 1
           done
-          python scripts/check_chat.py http://127.0.0.1:4173/
+          python scripts/verify_artifact.py verify "$GITHUB_SHA" --root "$stage/Cognivora-AI"
+          python scripts/check_chat.py http://127.0.0.1:4173/Cognivora-AI/
+      - name: Retain verified static artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: staged-demo-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
