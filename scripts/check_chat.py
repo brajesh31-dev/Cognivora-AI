@@ -1,5 +1,7 @@
 """Exercise the built credential-free chat in local Chromium."""
 import argparse
+import json
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
@@ -58,10 +60,52 @@ def check(browser, url, width, height):
     expect(page.locator(".turn")).to_have_count(0)
     expect(prompt).to_have_value("")
     expect(page.get_by_role("heading", name="What can I help you with?")).to_be_visible()
+    # The prior thread is preserved, but nothing is stored before opt-in.
+    assert page.evaluate("localStorage.getItem('cognivora.history.v1') === null")
+    page.get_by_role("button", name="Write code", exact=True).last.click()
+    expect(page.locator(".turn")).to_have_count(3)
+    page.get_by_role("button", name="Rename chat", exact=True).click()
+    page.get_by_label("Conversation name").fill("Research workspace")
+    page.get_by_role("button", name="Save name").click()
+    page.get_by_role("button", name="Pin chat", exact=True).click()
+    expect(page.locator(".history-list button").first).to_have_text("★ Research workspace")
+    search = page.get_by_label("Search conversations")
+    search.fill("Plan a project")
+    expect(page.locator(".history-list button")).to_have_count(1)
+    search.fill("not present")
+    expect(page.get_by_text("No matching conversations.", exact=True)).to_be_visible()
+    search.fill("")
+    with page.expect_download() as download_info:
+        page.get_by_role("button", name="Export chat", exact=True).click()
+    download = download_info.value
+    assert download.suggested_filename.endswith(".json")
+    data = json.loads(Path(download.path()).read_text(encoding="utf-8"))
+    assert data["scope"] == "local-demo" and data["title"] == "Research workspace"
+    assert len(data["turns"]) == 3
+    save = page.get_by_label("Save chats on this device")
+    save.check()
+    assert page.evaluate("localStorage.getItem('cognivora.history.v1') !== null")
+    page.reload()
+    expect(page.get_by_label("Save chats on this device")).to_be_checked()
+    expect(page.locator(".turn")).to_have_count(3)
+    expect(page.locator(".history-list button").first).to_have_text("★ Research workspace")
+    page.get_by_label("Save chats on this device").uncheck()
+    assert page.evaluate("localStorage.getItem('cognivora.history.v1') === null")
+    expect(page.locator(".turn")).to_have_count(3)
+    page.get_by_label("Save chats on this device").check()
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.get_by_role("button", name="Delete chat", exact=True).click()
+    expect(page.locator(".turn")).to_have_count(0)
+    expect(page.locator(".history-list button")).to_have_count(1)
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.get_by_role("button", name="Clear all history", exact=True).click()
+    expect(page.get_by_label("Save chats on this device")).not_to_be_checked()
+    assert page.evaluate("localStorage.getItem('cognivora.history.v1') === null")
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
     assert not errors, errors
     assert not foreign, foreign
     page.close()
-    print(f"Verified chat controls, desktop/mobile layout and zero external requests at {width}x{height}.")
+    print(f"Verified chat controls, local history, export, persistence, desktop/mobile layout and zero external requests at {width}x{height}.")
 
 
 def main():
