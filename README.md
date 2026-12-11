@@ -27,6 +27,7 @@ The npm-generated lockfile is committed. The initial Node.js 22 Linux verificati
 ## Structure
 
 - src/App.jsx: chat workspace and keyboard/scroll controls.
+- src/services/history.js: multi-chat library, validation and optional local storage.
 - src/services/conversation.js: in-memory multi-turn state, cancellation, retry, editing and regeneration.
 - src/components/Answers.jsx: text-only answer presentation.
 - src/services/demoProvider.js: deterministic local demonstration provider.
@@ -42,4 +43,4 @@ New eligible repository code and documentation are licensed under [MIT](LICENSE)
 
 ## Conversation controls
 
-Enter submits; Shift+Enter inserts a newline; Escape in the composer stops an active reply. The latest question can be edited and resent, and its answer regenerated or retried after stopping or failure. Each thread holds up to 100 turns in memory; earlier turns are preserved but cannot be edited. Regeneration uses the same deterministic demo provider, so an identical answer is expected. Persistent history is not implemented yet. See [conversation behavior](docs/CONVERSATIONS.md).
+Enter submits; Shift+Enter inserts a newline; Escape in the composer stops an active reply. The latest question can be edited and resent, and its answer regenerated or retried after stopping or failure. Each thread holds up to 100 turns in memory; earlier turns are preserved but cannot be edited. Regeneration uses the same deterministic demo provider, so an identical answer is expected. Manage up to 20 independent chats, search their text, rename and pin them, export individual conversations as JSON, and delete or clear them. Local persistence is off by default; enable Save chats on this device only if you want unencrypted browser storage. See [conversation behavior](docs/CONVERSATIONS.md) and [local history](docs/HISTORY.md).
