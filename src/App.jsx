@@ -1,13 +1,20 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Answers from './components/Answers.jsx'
+import History from './components/History.jsx'
+import { createHistory, MAX_CHATS } from './services/history.js'
 import { ask, MAX_PROMPT } from './services/provider.js'
-import { createConversation, MAX_TURNS } from './services/conversation.js'
+import { MAX_TURNS } from './services/conversation.js'
 
 export default function App() {
-  const [engine] = useState(() => createConversation(ask))
-  const { turns, busy } = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
+  const [history] = useState(() => {
+    let storage
+    try { storage = window.localStorage } catch { /* storage unavailable */ }
+    return createHistory(ask, storage)
+  })
+  const snapshot = useSyncExternalStore(history.subscribe, history.getSnapshot)
+  const engine = history.engine()
+  const { turns, busy } = snapshot.chats.find(chat => chat.id === snapshot.activeId)
   const [question, setQuestion] = useState('')
-  const [epoch, setEpoch] = useState(0)
   const thread = useRef(null)
   const input = useRef(null)
   const follow = useRef(true)
@@ -17,7 +24,7 @@ export default function App() {
   useEffect(() => {
     const node = thread.current
     if (node && follow.current) node.scrollTop = node.scrollHeight
-  }, [turns, busy, epoch])
+  }, [turns, busy, snapshot.activeId])
 
   function submit(event) {
     event.preventDefault()
@@ -28,10 +35,9 @@ export default function App() {
     input.current?.focus()
   }
 
-  function clear() {
-    engine.clear()
+  function switchChat(action) {
+    if (!action()) return
     setQuestion('')
-    setEpoch(previous => previous + 1)
     follow.current = true
     input.current?.focus()
   }
@@ -47,7 +53,8 @@ export default function App() {
       <a className="skip" href="#chat">Skip to chat</a>
       <aside className="sidebar">
         <div className="brand"><span className="mark" aria-hidden="true">C</span><strong>Cognivora AI</strong></div>
-        <button className="new-chat" onClick={clear}>+ New chat</button>
+        <button className="new-chat" disabled={snapshot.chats.length >= MAX_CHATS} onClick={() => switchChat(history.newChat)}>+ New chat</button>
+        <History history={history} snapshot={snapshot} onSwitch={switchChat} />
         <p className="side-note">Local demo workspace<br />No API key required</p>
         <a className="maintainer" href="https://github.com/brajesh31-dev">Brajesh Kumar</a>
       </aside>
@@ -70,7 +77,7 @@ export default function App() {
               </div>
             </div>
           )}
-          <Answers key={epoch} turns={turns} busy={busy}
+          <Answers key={snapshot.activeId} turns={turns} busy={busy}
             onEdit={(...args) => act(engine.edit, ...args)}
             onRetry={id => act(engine.retry, id)}
             onRegenerate={id => act(engine.regenerate, id)} />
@@ -91,7 +98,7 @@ export default function App() {
             {busy ? <button type="button" onClick={engine.stop}>Stop</button>
               : <button type="submit" disabled={!question.trim() || full}>Send</button>}
           </div>
-          {full && <p role="status">This chat has reached {MAX_TURNS} turns. Start a new chat to continue.</p>}
+          {full && <p role="status">This chat has reached {MAX_TURNS} turns. Start a new chat or delete an existing chat to continue.</p>}
         </form>
         <p className="disclaimer">Demo only. Each reply is predefined; no live model, contextual reasoning or external prompt transmission.</p>
       </main>
