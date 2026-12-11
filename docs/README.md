@@ -30,8 +30,12 @@ Start with the [project README](../README.md) for a capability overview and quic
 
 See the [branding guide](../assets/branding/README.md), [MIT license](../LICENSE) and [license scope](../LICENSE_SCOPE.md). Private original archives are not public release assets.
 
+## Community and maintenance
+
+See [contributing](../CONTRIBUTING.md), [code of conduct](../CODE_OF_CONDUCT.md), [security policy](../SECURITY.md), [support](../SUPPORT.md), [governance](../GOVERNANCE.md), [changelog](../CHANGELOG.md) and [dependency licensing review](DEPENDENCY_LICENSING.md).
+
 ## Verification status
 
-The Phase 12 checkpoint passed 56 unit tests, lint, locked production build and local Chromium regression. Consult the [CI workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml) for exact-revision results. Security scanning, live Pages and the published release are separate future gates. Documentation is not proof of deployment or complete accessibility conformance.
+The Phase 13 checkpoint passed 56 unit tests, lint, locked production build and local Chromium regression. Consult the [CI workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml) for exact-revision results. Security scanning, live Pages and the published release are separate future gates. Documentation is not proof of deployment or complete accessibility conformance.
 
 Maintainer: Brajesh Kumar.
