@@ -1,0 +1,167 @@
+name: Deploy reviewed static demo
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: 'Full current main SHA reviewed for deployment'
+        required: true
+        type: string
+      ci_run_id:
+        description: 'Successful exact-SHA Build and lint run ID'
+        required: true
+        type: string
+      codeql_run_id:
+        description: 'Successful exact-SHA native CodeQL Setup run ID'
+        required: true
+        type: string
+      native_security_clear:
+        description: 'I checked native CodeQL, Dependabot and secret alerts; no unresolved findings'
+        required: true
+        default: false
+        type: boolean
+      distribution_reviewed:
+        description: 'I reviewed source rights and generated distribution notices for this SHA'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: cognivora-pages
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' && inputs.native_security_clear && inputs.distribution_reviewed
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Require exact current main and successful CI and CodeQL runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+          CI_RUN: ${{ inputs.ci_run_id }}
+          CODEQL_RUN: ${{ inputs.codeql_run_id }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", "repos/" + repo + "/" + path], text=True))
+          assert re.fullmatch(r"[0-9a-f]{40}", sha) and os.environ["REVIEWED_SHA"] == sha
+          assert api("git/ref/heads/main")["object"]["sha"] == sha
+          for key, expected_name in [("CI_RUN", "Build and lint"), ("CODEQL_RUN", "CodeQL Setup")]:
+              run_id = os.environ[key]
+              assert re.fullmatch(r"[0-9]+", run_id)
+              run = api("actions/runs/" + run_id)
+              assert run["head_sha"] == sha and run["head_branch"] == "main"
+              assert run["name"] == expected_name and run["status"] == "completed" and run["conclusion"] == "success"
+              jobs = api("actions/runs/" + run_id + "/jobs?per_page=100")["jobs"]
+              successful = {job["name"] for job in jobs if job["conclusion"] == "success"}
+              required = {"verify"} if key == "CI_RUN" else {"Analyze (javascript-typescript)", "Analyze (python)", "Analyze (actions)"}
+              assert required.issubset(successful), "Required analysis jobs missing"
+          print("Exact-SHA CI and native CodeQL evidence verified.")
+          PY
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: staged-demo-${{ github.sha }}
+          path: dist
+          run-id: ${{ inputs.ci_run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify staged artifact and source package
+        run: |
+          python scripts/verify_artifact.py verify "$GITHUB_SHA"
+          python scripts/check_secrets.py
+          python scripts/check_secrets.py --dist
+          git archive --format=tar HEAD > "$RUNNER_TEMP/cognivora-source.tar"
+          python scripts/audit_source.py "$RUNNER_TEMP/cognivora-source.tar" "$GITHUB_SHA"
+          rm "$RUNNER_TEMP/cognivora-source.tar"
+      - name: Install pinned Chromium test runner
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+      - name: Recheck the exact deployment artifact at its public entry path
+        run: |
+          stage="$(mktemp -d)"
+          mkdir "$stage/Cognivora-AI"
+          cp -a dist/. "$stage/Cognivora-AI/"
+          python -m http.server 4173 --bind 127.0.0.1 --directory "$stage" > /tmp/cognivora-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$stage"' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/Cognivora-AI/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python scripts/check_chat.py http://127.0.0.1:4173/Cognivora-AI/
+          python scripts/verify_artifact.py verify "$GITHUB_SHA"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reject stale reviewed revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+      - name: Deploy reviewed static artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+  live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: staged-demo-${{ github.sha }}
+          path: dist
+          run-id: ${{ inputs.ci_run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify every live file against staged hashes and revision
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          test "$PAGE_URL" = "https://brajesh31-dev.github.io/Cognivora-AI/"
+          for i in $(seq 1 12); do
+            if python scripts/verify_artifact.py live "$GITHUB_SHA" --url "$PAGE_URL"; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - name: Install pinned Chromium test runner
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+      - name: Verify actual deployed desktop and mobile entry point
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python scripts/check_chat.py "$PAGE_URL"
