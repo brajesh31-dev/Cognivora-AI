@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FormattedAnswer from './FormattedAnswer.jsx'
 import { MAX_PROMPT } from '../services/provider.js'
 
 export default function Answers({ turns, busy, onEdit, onRetry, onRegenerate }) {
@@ -40,7 +41,7 @@ export default function Answers({ turns, busy, onEdit, onRetry, onRegenerate }) 
             </article>
             <article className="message assistant">
               <span className="message-role">Cognivora AI · Demo</span>
-              {turn.status === 'complete' && <p>{turn.reply}</p>}
+              {turn.status === 'complete' && <FormattedAnswer key={turn.reply} text={turn.reply} />}
               {turn.status === 'pending' && <p role="status" className="loading"><span aria-hidden="true" className="loading-dot" />Preparing demo response…</p>}
               {turn.status === 'failed' && <p role="alert">{turn.error}</p>}
               {turn.status === 'stopped' && <p role="status">Response stopped.</p>}
