@@ -15,3 +15,9 @@ The original ZIP remains unchanged and private. The public implementation is ind
 ## Current verification scope
 
 The application files have been added; dependency lock generation, production build, lint, browser testing and security automation are next. Do not claim live Gemini service or a published Pages site before verification.
+
+## Phase 03 completion gate
+
+The original 16-file ZIP was reopened and passed its archive integrity check. A separate private working copy preserves the source layout and 12 files byte-for-byte. Only the original App.jsx, Answers.jsx, constants.js and README.md were changed: the hardcoded credential and direct API request were replaced with a clearly labeled fixed local reply, the case-sensitive import and reserved React key handling were corrected, and safe usage was documented. The sanitized archive was checked for the exposed credential pattern and original API endpoint; neither is present. The private copy was not uploaded to GitHub. Its original license status is unchanged, and its build has not yet been executed.
+
+The public repository is a separately authored demo, not a claim that the supplied source was republished. The original credential's owner must confirm revocation or rotation, and the right to redistribute the original source must be established before public incorporation. Until those requirements are satisfied, the original-source phase is not fully closed. Do not treat removal from a working copy as revocation of an external credential.
