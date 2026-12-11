@@ -26,11 +26,12 @@ The npm-generated lockfile is committed. The initial Node.js 22 Linux verificati
 
 ## Structure
 
-- src/App.jsx: chat workspace and request state.
+- src/App.jsx: chat workspace and keyboard/scroll controls.
+- src/services/conversation.js: in-memory multi-turn state, cancellation, retry, editing and regeneration.
 - src/components/Answers.jsx: text-only answer presentation.
 - src/services/demoProvider.js: deterministic local demonstration provider.
 - src/services/provider.js: validation, timeout, cancellation and optional same-origin backend contract.
-- tests/provider.test.js: provider behavior and security-boundary tests.
+- tests/: provider and conversation behavior tests.
 - [Provider architecture](docs/PROVIDERS.md): integration requirements and public-demo constraints.
 - src/index.css: interface styles.
 - docs/SOURCE_AND_SECURITY.md: source and credential boundary.
@@ -38,3 +39,7 @@ The npm-generated lockfile is committed. The initial Node.js 22 Linux verificati
 ## License
 
 New eligible repository code and documentation are licensed under [MIT](LICENSE), copyright Brajesh Kumar. See [license scope](LICENSE_SCOPE.md). The supplied archive is retained separately; no ownership of third-party source or assets is claimed.
+
+## Conversation controls
+
+Enter submits; Shift+Enter inserts a newline; Escape in the composer stops an active reply. The latest question can be edited and resent, and its answer regenerated or retried after stopping or failure. Each thread holds up to 100 turns in memory; earlier turns are preserved but cannot be edited. Regeneration uses the same deterministic demo provider, so an identical answer is expected. Persistent history is not implemented yet. See [conversation behavior](docs/CONVERSATIONS.md).
