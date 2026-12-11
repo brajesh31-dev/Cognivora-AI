@@ -2,7 +2,7 @@ import { useState } from 'react'
 import FormattedAnswer from './FormattedAnswer.jsx'
 import { MAX_PROMPT } from '../services/provider.js'
 
-export default function Answers({ turns, busy, onEdit, onRetry, onRegenerate }) {
+export default function Answers({ turns, busy, onEdit, onRetry, onRegenerate, onCancelEdit }) {
   const [editing, setEditing] = useState(null)
   const [draft, setDraft] = useState('')
   return (
@@ -23,10 +23,11 @@ export default function Answers({ turns, busy, onEdit, onRetry, onRegenerate }) 
                 }}>
                   <label htmlFor={'edit-' + turn.id}>Edit latest question</label>
                   <textarea id={'edit-' + turn.id} value={draft} maxLength={MAX_PROMPT}
-                    onChange={event => setDraft(event.target.value)} rows={3} autoFocus />
+                    onChange={event => setDraft(event.target.value)} rows={3} autoFocus
+                    onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); setEditing(null); onCancelEdit() } }} />
                   <div className="message-actions">
                     <button type="submit" disabled={!draft.trim()}>Save and resend</button>
-                    <button type="button" onClick={() => setEditing(null)}>Cancel edit</button>
+                    <button type="button" onClick={() => { setEditing(null); onCancelEdit() }}>Cancel edit</button>
                   </div>
                 </form>
               ) : (
@@ -40,11 +41,11 @@ export default function Answers({ turns, busy, onEdit, onRetry, onRegenerate }) 
               )}
             </article>
             <article className="message assistant">
-              <span className="message-role">Cognivora AI · Demo</span>
+              <h2 className="message-role">Cognivora AI · Demo</h2>
               {turn.status === 'complete' && <FormattedAnswer key={turn.reply} text={turn.reply} />}
-              {turn.status === 'pending' && <p role="status" className="loading"><span aria-hidden="true" className="loading-dot" />Preparing demo response…</p>}
+              {turn.status === 'pending' && <p className="loading"><span aria-hidden="true" className="loading-dot" />Preparing demo response…</p>}
               {turn.status === 'failed' && <p role="alert">{turn.error}</p>}
-              {turn.status === 'stopped' && <p role="status">Response stopped.</p>}
+              {turn.status === 'stopped' && <p>Response stopped.</p>}
               {canAct && turn.status === 'complete' && <div className="message-actions"><button type="button" onClick={() => {
                 setEditing(null)
                 onRegenerate(turn.id)
