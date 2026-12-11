@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">Cognivora AI — local conversational workspace</title><desc id="desc">Dark violet banner with a stylized letter C, project name, local demo label and maintainer Brajesh Kumar.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101119"/><stop offset="1" stop-color="#22213c"/></linearGradient><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#d2c5ff"/><stop offset="1" stop-color="#8274f3"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#b6b3ff" opacity=".055"/></pattern></defs>
+<rect width="1200" height="360" rx="24" fill="url(#bg)"/><rect width="1200" height="360" rx="24" fill="url(#grid)"/><rect x="1" y="1" width="1198" height="358" rx="23" fill="none" stroke="#44425d"/>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif"><rect x="56" y="42" width="236" height="34" rx="17" fill="#37335a"/><circle cx="75" cy="59" r="5" fill="#b8e7a3"/><text x="89" y="65" font-size="14" font-weight="700" letter-spacing="1.6" fill="#dcd8ff">LOCAL DEMO WORKSPACE</text>
+<text x="56" y="166" font-size="72" font-weight="750" letter-spacing="-3" fill="#f1f0fa">Cognivora<tspan fill="#b6b3ff"> AI</tspan></text>
+<text x="60" y="209" font-size="23" fill="#b2b4ce">A thoughtful interface for conversational exploration.</text>
+<path d="M60 245H650" stroke="#454657"/><text x="60" y="281" font-size="17" fill="#ececf5" font-weight="600">Brajesh Kumar</text><text x="60" y="307" font-size="14" fill="#b2b4ce">REACT  ·  VITE  ·  TAILWIND CSS</text>
+<g transform="translate(928 180)"><circle r="145" fill="#18192a" stroke="#454657"/><circle r="119" fill="none" stroke="#777a91" stroke-dasharray="3 8"/><circle r="92" fill="#26243f" stroke="#514d7a"/><path d="M48 -47A68 68 0 1 0 48 47" fill="none" stroke="url(#mark)" stroke-width="21" stroke-linecap="round"/><circle cx="48" cy="0" r="12" fill="#b6b3ff"/><circle cx="-108" cy="-50" r="5" fill="#b6b3ff"/><circle cx="110" cy="46" r="5" fill="#b8e7a3"/></g></g>
+</svg>
