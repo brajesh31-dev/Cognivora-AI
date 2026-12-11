@@ -18,16 +18,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Resolve initial lockfile if absent
-        if: ${{ hashFiles('package-lock.json') == '' }}
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          node --input-type=module - <<'JS'
-          import fs from 'node:fs'
-          const data = fs.readFileSync('package-lock.json').toString('base64')
-          for (let i = 0; i < data.length; i += 3000) console.log('LOCKCHUNK:' + data.slice(i, i + 3000))
-          console.log('LOCKEND')
-          JS
+          cache: npm
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Check dependency tree
