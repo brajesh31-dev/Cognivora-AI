@@ -19,4 +19,4 @@ Copy response writes the original Markdown string to the clipboard; Copy code wr
 
 ## Verification
 
-The unit suite checks block and inline parsing, malformed input, literal raw HTML and URL syntax, code fidelity and tokenization. The local Chromium regression suite exercises formatted demo replies, clipboard controls and untrusted restored text, with network interception to reject unexpected external requests. Broader accessibility, dependency scanning and live deployment verification are later gates.
+The unit suite checks block and inline parsing, malformed input, literal raw HTML and URL syntax, code fidelity and tokenization. The local Chromium regression suite exercises formatted demo replies, clipboard controls and untrusted restored text, with network interception to reject unexpected external requests. Targeted accessibility checks passed at the Phase 12 checkpoint; comprehensive assistive-technology auditing, dependency scanning and live deployment verification remain separate gates. See [testing](TESTING.md).
