@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository currently provides a verified static production build and local Chromium regression. A public GitHub Pages deployment and a published release are not yet verified. The following is a deployment plan, not evidence of a live site.
+The Actions-only deployment workflow is prepared. A public GitHub Pages deployment and published release are not yet verified. Do not mark the site live or release-ready until its exact deployment run succeeds, including the live checks.
 
 ## Target
 
@@ -16,13 +16,22 @@ GitHub Pages is the preferred host because the approved demonstration consists e
 4. Confirm the bundle contains no private archive, environment file, credential or live model endpoint configuration.
 5. Confirm relative asset URLs resolve below the intended Pages path.
 
-## Planned Pages workflow
+## Actions-only publishing procedure
 
-In repository Settings > Pages, select GitHub Actions as the publishing source. The deployment workflow should build the exact eligible main revision, upload only dist as a Pages artifact and deploy through the github-pages environment. Grant only the required permissions for the deployment job (pages: write and id-token: write); keep ordinary CI read-only. Do not commit generated dist to main or create a separate deployment branch. Workflow configuration, settings and deployment actions belong to Phase 16.
+1. Select GitHub Actions as the publishing source in repository Settings > Pages. Do not select a branch-based publishing source.
+2. Identify the full current main SHA. Confirm successful [CI](../.github/workflows/ci.yml) and native CodeQL runs on that SHA, including JavaScript/TypeScript, Python and Actions. CI must have retained the artifact named staged-demo-SHA.
+3. Review the native code-scanning, Dependabot and secret-scanning alert lists; resolve all outstanding findings. Review the source archive audit output and the installed-package distribution notices in the staged artifact. Record exact-revision review evidence. Do not attest to reviews that were not performed.
+4. Run [Deploy reviewed static demo](../.github/workflows/pages.yml) manually on main. Provide the full reviewed_sha, ci_run_id and codeql_run_id; check native_security_clear and distribution_reviewed only when both reviews are complete.
+5. The workflow verifies run identity, exact main SHA, required job results, artifact hashes, source-package audit and staged browser behavior before uploading only dist. The deploy job rechecks main and uses the github-pages environment and narrowly scoped Pages permissions.
+6. The live job downloads the same staged artifact, compares every published file against its SHA-256 digest and runs the full desktop/mobile interaction and responsive browser suite at the actual HTTPS entry point.
+
+The build enforces a production Content Security Policy with connect-src 'none'. The browser test rejects non-static, foreign-origin and non-GET/HEAD requests. The public app always uses local predefined responses. No private supplied archive or credential belongs in dist or the source package.
 
 ## Live acceptance
 
-After a successful deployment, verify the exact deployed revision and actual HTTPS URL. Check index, favicon and asset loads; send a fictional prompt; test Markdown, stop/retry, history, preference reset and mobile layout. Review console errors, unexpected external requests and the clear demo label. Verify About/homepage points to the real live URL only after those checks.
+A successful deploy job alone is insufficient: the live job must also pass. The revision manifest build-info.json and SHA-256 hashes must match the staged artifact. Check the local-reply label, asset paths, keyboard controls, history, formatting, preferences and mobile layout. The workflow verifies the exact published HTTPS URL and all static files. Update About/homepage only after verified deployment. Re-run these gates after any new main commit intended for publication.
+
+The source-package audit uses git archive for exact HEAD and verifies every member against the tracked tree and blob bytes, rejects nonregular entries, private files and targeted credential patterns, and records the archive digest. This validates source identity and the defined safety checks, not a complete legal opinion. The original unlicensed archive remains excluded.
 
 ## Recovery and release
 
