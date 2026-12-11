@@ -14,8 +14,20 @@ The Vite build includes a notice generator that identifies packages in Rollup Ja
 
 The Dependabot configuration declares npm and GitHub Actions ecosystems with automatic version pull requests disabled to respect the single-main maintenance workflow. This does not disable or verify native security updates, alerting or repository security settings. Review dependencies manually and apply compatible changes only after testing.
 
-## Outstanding gates
+## Phase 15 verified checkpoint
 
-CodeQL workflow creation encountered an internal connector error and has not been verified as committed or executed. Native CodeQL, Dependabot and secret-scanning alert endpoints could not be accessed through the available repository connection. Do not interpret these limitations as zero open alerts. Complete native scanning and review before release. A passing npm audit and targeted pattern scan cannot substitute for those missing results.
+Reviewed revision: ff98d4d85521007843d77a315be34a0e8949e80b.
+
+| Evidence | Result |
+| --- | --- |
+| [CI 48884367949](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48884367949) | Verified successful; 56 tests, npm audit zero vulnerabilities, 62 tracked files and 5 production files with zero pattern findings, local Chromium full interaction at 1440x900 and 390x844, five responsive/accessibility viewports |
+| [Native CodeQL 48885686855](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48885686855) | Verified successful JavaScript/TypeScript, Python and Actions analysis on the same revision |
+| Native Dependabot alerts | Maintainer reports zero open alerts |
+| Native secret scanning | Maintainer reports no findings |
+| Distribution notices | React 19.3.1, React DOM 19.3.1, Scheduler 0.28.0 and Tailwind CSS 4.3.5; build passed |
+
+Native default CodeQL setup replaces the previously unsuccessful attempt to create a custom workflow. Native alert endpoints remain unavailable through the current connection; the two alert observations are attributed to the maintainer, not independently retrieved. Successful CodeQL execution does not by itself prove zero open code-scanning alerts.
+
+Phase 15's testing and security automation implementation is complete at this checkpoint. Before deployment and release, inspect the native code-scanning alert list as well as dependency and secret alerts, resolve any outstanding findings and obtain fresh exact-revision CI and CodeQL evidence. No private supplied archive, live model key or external prompt transmission is allowed. A passing scan is not a guarantee of absence of all vulnerabilities.
 
 See [CI](../.github/workflows/ci.yml), [credential scanner](../scripts/check_secrets.py), [notice generator](../scripts/bundle-notices.js), [dependency licensing](DEPENDENCY_LICENSING.md) and [security policy](../SECURITY.md).
