@@ -1,50 +1,45 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Answers from './components/Answers.jsx'
-import { ask, ProviderError } from './services/provider.js'
+import { ask, MAX_PROMPT } from './services/provider.js'
+import { createConversation, MAX_TURNS } from './services/conversation.js'
 
 export default function App() {
+  const [engine] = useState(() => createConversation(ask))
+  const { turns, busy } = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
   const [question, setQuestion] = useState('')
-  const [messages, setMessages] = useState([])
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const active = useRef(null)
-  const nextId = useRef(0)
-  useEffect(() => () => active.current?.abort(), [])
+  const [epoch, setEpoch] = useState(0)
+  const thread = useRef(null)
+  const input = useRef(null)
+  const follow = useRef(true)
+  const full = turns.length >= MAX_TURNS
 
-  async function submit(event) {
+  useEffect(() => () => { engine.stop() }, [engine])
+  useEffect(() => {
+    const node = thread.current
+    if (node && follow.current) node.scrollTop = node.scrollHeight
+  }, [turns, busy, epoch])
+
+  function submit(event) {
     event.preventDefault()
-    const prompt = question.trim()
-    if (!prompt || active.current) return
-    const controller = new AbortController()
-    active.current = controller
-    setBusy(true)
-    setError('')
+    if (!question.trim() || busy || full) return
+    follow.current = true
+    void engine.submit(question)
     setQuestion('')
-    const id = ++nextId.current
-    setMessages(previous => [...previous, { id, role: 'user', text: prompt }])
-    try {
-      const reply = await ask(prompt, { signal: controller.signal })
-      if (!controller.signal.aborted) {
-        const answerId = ++nextId.current
-        setMessages(previous => [...previous, { id: answerId, role: 'assistant', text: reply }])
-      }
-    } catch (err) {
-      if (!controller.signal.aborted) setError(err instanceof ProviderError ? err.message : 'Unable to display the demo response. Try again.')
-    } finally {
-      if (active.current === controller) {
-        active.current = null
-        setBusy(false)
-      }
-    }
+    input.current?.focus()
   }
 
   function clear() {
-    active.current?.abort()
-    active.current = null
-    setBusy(false)
-    setMessages([])
-    setError('')
+    engine.clear()
     setQuestion('')
+    setEpoch(previous => previous + 1)
+    follow.current = true
+    input.current?.focus()
+  }
+
+  function act(action, ...args) {
+    follow.current = true
+    void action(...args)
+    input.current?.focus()
   }
 
   return (
@@ -58,34 +53,47 @@ export default function App() {
       </aside>
       <main id="chat" className="chat">
         <header className="top"><strong>AI workspace</strong><span className="mode">Demo mode</span></header>
-        <section className="thread" aria-label="Chat messages">
-          {messages.length === 0 && (
+        <section ref={thread} className="thread" aria-label="Chat messages" tabIndex={0}
+          onScroll={event => {
+            const node = event.currentTarget
+            follow.current = node.scrollHeight - node.scrollTop - node.clientHeight < 80
+          }}>
+          {turns.length === 0 && (
             <div className="welcome">
               <span className="eyebrow">YOUR CONVERSATIONAL WORKSPACE</span>
               <h1>What can I help you with?</h1>
               <p>Explore a local question-and-answer demonstration. Replies are illustrative and predefined, not live AI.</p>
               <div className="suggestions">
                 {['Explain a concept', 'Write code', 'Plan a project', 'Explore ideas'].map(prompt =>
-                  <button key={prompt} onClick={() => setQuestion(prompt)}>{prompt}</button>
+                  <button key={prompt} onClick={() => { setQuestion(prompt); input.current?.focus() }}>{prompt}</button>
                 )}
               </div>
             </div>
           )}
-          <Answers messages={messages} />
-          {busy && <p role="status">Preparing demo response…</p>}
-          {error && <p role="alert">{error}</p>}
+          <Answers key={epoch} turns={turns} busy={busy}
+            onEdit={(...args) => act(engine.edit, ...args)}
+            onRetry={id => act(engine.retry, id)}
+            onRegenerate={id => act(engine.regenerate, id)} />
         </section>
         <form className="composer" onSubmit={submit}>
           <label htmlFor="prompt">Your question</label>
-          <textarea id="prompt" value={question} maxLength={4000} rows={3}
-            onChange={event => setQuestion(event.target.value)} placeholder="Ask a question…" />
+          <textarea ref={input} id="prompt" value={question} maxLength={MAX_PROMPT} rows={3}
+            onChange={event => setQuestion(event.target.value)} placeholder="Ask a question…"
+            onKeyDown={event => {
+              if (event.key === 'Escape' && busy) { event.preventDefault(); engine.stop() }
+              if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault()
+                event.currentTarget.form.requestSubmit()
+              }
+            }} />
           <div className="composer-actions">
-            <span>Predefined local replies</span>
-            {busy ? <button type="button" onClick={() => active.current?.abort()}>Stop</button>
-              : <button type="submit" disabled={!question.trim()}>Send</button>}
+            <span>Enter to send · Shift+Enter for a new line · {question.length}/{MAX_PROMPT}</span>
+            {busy ? <button type="button" onClick={engine.stop}>Stop</button>
+              : <button type="submit" disabled={!question.trim() || full}>Send</button>}
           </div>
+          {full && <p role="status">This chat has reached {MAX_TURNS} turns. Start a new chat to continue.</p>}
         </form>
-        <p className="disclaimer">Demo only. No live model or external prompt transmission.</p>
+        <p className="disclaimer">Demo only. Each reply is predefined; no live model, contextual reasoning or external prompt transmission.</p>
       </main>
     </div>
   )
