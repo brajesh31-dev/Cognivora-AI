@@ -217,7 +217,7 @@ The public demo does not call a model endpoint or send prompts to external servi
 | Preference storage | Independent opt-in; theme, size and known template IDs only |
 | External requests | No model calls in the shipped demo |
 
-The original archive remains private. Its exposed credential was removed from a private working copy; revocation or rotation was confirmed by the maintainer, not independently tested. See [source and security boundaries](docs/SOURCE_AND_SECURITY.md) and [license scope](LICENSE_SCOPE.md). Full dependency and native security scanning is a later release gate.
+The original archive remains private. Its exposed credential was removed from a private working copy; revocation or rotation was confirmed by the maintainer, not independently tested. See [source and security boundaries](docs/SOURCE_AND_SECURITY.md) and [license scope](LICENSE_SCOPE.md). Dependency audit, current-tree and artifact credential-pattern checks and native CodeQL have been verified at the Phase 15 checkpoint. See [security verification](docs/SECURITY_VERIFICATION.md). Fresh exact-revision native alert clearance and deployment verification remain required.
 
 ## Verification
 
@@ -272,7 +272,7 @@ Browse the [complete documentation index](docs/README.md).
 
 ## Roadmap
 
-The frontend conversation, history, formatting, personalization and targeted accessibility phases are implemented. Comprehensive technical documentation is available. Repository governance guidance is in place. Security scanning, metadata, live Pages deployment and final release verification follow. Live generative AI is outside the approved public demonstration scope.
+The frontend conversation, history, formatting, personalization and targeted accessibility phases are implemented. Comprehensive technical documentation is available. Repository governance guidance is in place. Security automation and initial repository metadata are in place. An Actions-only publishing workflow is prepared; exact-revision security clearance, verified live Pages and final release verification remain required. Live generative AI is outside the approved public demonstration scope.
 
 ## Community and maintenance
 
