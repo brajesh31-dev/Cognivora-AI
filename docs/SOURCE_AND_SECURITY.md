@@ -14,7 +14,7 @@ The original ZIP remains unchanged and private. The public implementation is ind
 
 ## Current verification scope
 
-The application files have been added; dependency lock generation, production build, lint, browser testing and security automation are next. Do not claim live Gemini service or a published Pages site before verification.
+The npm-generated dependency lockfile is committed; initial Node.js 22 Linux dependency checks, ESLint and the Vite production build passed. Browser testing and security automation remain future verification gates. Do not claim live Gemini service or a published Pages site before verification.
 
 ## Phase 03 completion gate
 
