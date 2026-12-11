@@ -32,7 +32,7 @@ def check(browser, url, width, height):
     prompt.press("Enter")
     expect(page.locator(".assistant").last).to_contain_text("Demo response — coding")
     coding = page.locator(".assistant").last
-    expect(coding.locator(".formatted-answer h5")).to_have_text("A small JavaScript example")
+    expect(coding.locator(".formatted-answer h3")).to_have_text("A small JavaScript example")
     expect(coding.locator(".code-block pre code")).to_contain_text('const greeting = "Hello, Cognivora!";')
     expect(coding.locator(".syntax-keyword").first).to_have_text("const")
     expect(coding.locator("table tbody tr")).to_have_count(2)
@@ -183,6 +183,70 @@ def check(browser, url, width, height):
     print(f"Verified chat, history, formatting, clipboard, personalization and zero external requests at {width}x{height}.")
 
 
+def check_accessibility(browser, url):
+    # Targeted browser checks, not a full WCAG conformance audit.
+    for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568), (667, 375)]:
+        page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(url)
+        expect(page.get_by_role("main")).to_have_count(1)
+        expect(page.get_by_role("heading", level=1)).to_have_text("AI workspace")
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("link", name="Skip to chat")).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("main")).to_be_focused()
+        toggle = page.get_by_role("button", name="Hide tools", exact=True)
+        if width <= 680:
+            expect(toggle).to_be_visible()
+            toggle.click()
+            expect(page.get_by_role("button", name="Show tools", exact=True)).to_have_attribute("aria-expanded", "false")
+            expect(page.locator("#workspace-tools")).to_be_hidden()
+            page.get_by_role("button", name="Show tools", exact=True).click()
+            expect(page.locator("#workspace-tools")).to_be_visible()
+        else:
+            expect(toggle).to_be_hidden()
+        prompt = page.get_by_label("Your question")
+        expect(prompt).to_have_attribute("aria-describedby", "composer-help demo-disclaimer")
+        prompt.fill("Write code")
+        prompt.press("Enter")
+        expect(page.locator(".sr-announcement")).to_have_text("Demo response ready.")
+        expect(page.get_by_role("region", name="javascript code example")).to_have_count(1)
+        expect(page.get_by_role("region", name="Response table")).to_have_count(1)
+        page.get_by_role("button", name="Edit latest question").click()
+        edit = page.get_by_label("Edit latest question")
+        expect(edit).to_be_focused()
+        edit.press("Escape")
+        expect(prompt).to_be_focused()
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+        # Verify contrast for the palette's key text and boundary pairs.
+        page.get_by_text("Appearance and settings", exact=True).click()
+        for theme in ["dark", "light"]:
+            page.get_by_label("Appearance", exact=True).select_option(theme)
+            ratios = page.locator(".workspace").evaluate("""el => {
+              const style = getComputedStyle(el);
+              const L = name => {
+                const hex = style.getPropertyValue(name).trim().replace('#', '');
+                const rgb = [0,2,4].map(i => parseInt(hex.slice(i,i+2),16)/255)
+                  .map(x => x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
+                return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+              };
+              const ratio = (a,b) => (Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05);
+              return [
+                ratio('--ink','--canvas'), ratio('--ink','--panel'),
+                ratio('--muted','--panel'), ratio('--accent','--panel'),
+                ratio('--ink','--raised'), ratio('--accent','--selected'),
+                ratio('--border','--panel'), ratio('--border','--raised')
+              ];
+            }""")
+            assert min(ratios[:6]) >= 4.5, (theme, ratios)
+            assert min(ratios[6:]) >= 3, (theme, ratios)
+        assert page.locator(".workspace").evaluate("el => matchMedia('(prefers-reduced-motion: reduce)').matches")
+        assert not errors, errors
+        page.close()
+        print(f"Verified responsive layout, landmarks, keyboard focus, regions and palette contrast at {width}x{height}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url")
@@ -191,6 +255,7 @@ def main():
         browser = pw.chromium.launch()
         for width, height in [(1440, 900), (390, 844)]:
             check(browser, args.url, width, height)
+        check_accessibility(browser, args.url)
         browser.close()
 
 
