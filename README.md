@@ -50,3 +50,7 @@ Enter submits; Shift+Enter inserts a newline; Escape in the composer stops an ac
 ## Formatted responses
 
 Assistant replies support headings, simple emphasis, inline code, fenced code, flat lists and tables. Copy response copies the original Markdown; Copy code copies the exact fenced content. Selected languages receive lightweight lexical highlighting. Raw HTML, Markdown links and image syntax are inert text. No answer content is executed or fetched. See [formatting scope and limitations](docs/FORMATTING.md).
+
+## Prompt library and personalization
+
+Choose from 15 templates across coding, learning, writing, productivity and creativity. Search, filter and favourite templates; selecting a template fills the composer without sending it. Dark, light and system appearance and three chat text sizes are available. Settings are memory-only by default, with independent opt-in local persistence and reset. See [personalization](docs/PERSONALIZATION.md).
