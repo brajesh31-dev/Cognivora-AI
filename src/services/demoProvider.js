@@ -15,10 +15,29 @@ export async function askDemo(question, { signal } = {}) {
     signal?.addEventListener('abort', abort, { once: true })
   })
   if (/\b(code|react|javascript|python)\b/i.test(prompt)) {
-    return 'Demo response — coding: Start with a small reproducible example. Define the inputs and expected output, then implement and test one step at a time. This is a predefined illustration, not generated code.'
+    return [
+      'Demo response — coding: This is a predefined illustration, not generated code.',
+      '',
+      '### A small JavaScript example',
+      'Start with **clear inputs** and a testable output.',
+      '',
+      '\x60\x60\x60javascript',
+      'const greeting = "Hello, Cognivora!";',
+      'console.log(greeting);',
+      '\x60\x60\x60',
+      '',
+      '1. Define the input.',
+      '2. Implement a small function.',
+      '3. Test the result.',
+      '',
+      '| Step | Purpose |',
+      '| --- | --- |',
+      '| Design | Define expected output |',
+      '| Test | Check the result |',
+    ].join('\n')
   }
   if (/\b(learn|explain|study)\b/i.test(prompt)) {
-    return 'Demo response — learning: Identify the core concept, describe it in your own words, and check your understanding with a worked example. This is a predefined illustration.'
+    return 'Demo response — learning: This is a predefined illustration.\n\n- Identify the **core concept**.\n- Describe it in your own words.\n- Check understanding with a worked example.'
   }
   return 'Demo response: Clarify your objective, gather the relevant information, and break the task into manageable steps. Cognivora AI is running locally in demonstration mode, so this reply is predefined rather than model-generated.'
 }
