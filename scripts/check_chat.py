@@ -9,6 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 def check(browser, url, width, height):
     page = browser.new_page(viewport={"width": width, "height": height})
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     origin = urlsplit(url)
     errors, foreign = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -30,6 +31,17 @@ def check(browser, url, width, height):
     expect(prompt).to_have_value("Write code")
     prompt.press("Enter")
     expect(page.locator(".assistant").last).to_contain_text("Demo response — coding")
+    coding = page.locator(".assistant").last
+    expect(coding.locator(".formatted-answer h5")).to_have_text("A small JavaScript example")
+    expect(coding.locator(".code-block pre code")).to_contain_text('const greeting = "Hello, Cognivora!";')
+    expect(coding.locator(".syntax-keyword").first).to_have_text("const")
+    expect(coding.locator("table tbody tr")).to_have_count(2)
+    expect(coding.locator("ol li")).to_have_count(3)
+    coding.get_by_role("button", name="Copy code", exact=True).click()
+    expect(coding.locator(".code-header [role=status]")).to_have_text("Copied.")
+    assert page.evaluate("navigator.clipboard.readText()") == 'const greeting = "Hello, Cognivora!";\nconsole.log(greeting);'
+    coding.get_by_role("button", name="Copy response", exact=True).click()
+    assert page.evaluate("navigator.clipboard.readText()").startswith("Demo response — coding:")
     prompt.fill("Explain a concept")
     prompt.press("Shift+Enter")
     expect(prompt).to_have_value("Explain a concept\n")
@@ -102,10 +114,24 @@ def check(browser, url, width, height):
     expect(page.get_by_label("Save chats on this device")).not_to_be_checked()
     assert page.evaluate("localStorage.getItem('cognivora.history.v1') === null")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+    # Restored content is untrusted: exercise the real renderer, not only tokens.
+    payload = '<img src="https://example.invalid/pixel" onerror="window.__bad=1"><script>window.__bad=1</script> ![img](https://example.invalid/pixel) [bad](javascript:alert(1))'
+    page.evaluate("""value => localStorage.setItem('cognivora.history.v1', JSON.stringify({
+      version: 1, activeId: 1, chats: [{id: 1, title: 'Safety fixture', pinned: false, renamed: true,
+        turns: [{id: 1, prompt: 'Test untrusted content', reply: value, status: 'complete', error: ''}]}]
+    }))""", payload)
+    page.reload()
+    formatted = page.locator(".formatted-answer")
+    expect(formatted).to_contain_text(payload)
+    expect(formatted.locator("img, script, a, iframe, svg")).to_have_count(0)
+    assert page.evaluate("window.__bad === undefined")
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.get_by_role("button", name="Clear all history", exact=True).click()
+    assert page.evaluate("localStorage.getItem('cognivora.history.v1') === null")
     assert not errors, errors
     assert not foreign, foreign
     page.close()
-    print(f"Verified chat controls, local history, export, persistence, desktop/mobile layout and zero external requests at {width}x{height}.")
+    print(f"Verified chat, history, Markdown, clipboard, inert untrusted content and zero external requests at {width}x{height}.")
 
 
 def main():
