@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Answers from './components/Answers.jsx'
 import History from './components/History.jsx'
+import Personalization from './components/Personalization.jsx'
+import { createPreferences } from './services/preferences.js'
 import { createHistory, MAX_CHATS } from './services/history.js'
 import { ask, MAX_PROMPT } from './services/provider.js'
 import { MAX_TURNS } from './services/conversation.js'
@@ -11,6 +13,12 @@ export default function App() {
     try { storage = window.localStorage } catch { /* storage unavailable */ }
     return createHistory(ask, storage)
   })
+  const [preferences] = useState(() => {
+    let storage
+    try { storage = window.localStorage } catch { /* storage unavailable */ }
+    return createPreferences(storage)
+  })
+  const settings = useSyncExternalStore(preferences.subscribe, preferences.getSnapshot)
   const snapshot = useSyncExternalStore(history.subscribe, history.getSnapshot)
   const engine = history.engine()
   const { turns, busy } = snapshot.chats.find(chat => chat.id === snapshot.activeId)
@@ -49,12 +57,16 @@ export default function App() {
   }
 
   return (
-    <div className="workspace">
+    <div className="workspace" data-theme={settings.theme} data-font-size={settings.fontSize}>
       <a className="skip" href="#chat">Skip to chat</a>
       <aside className="sidebar">
         <div className="brand"><span className="mark" aria-hidden="true">C</span><strong>Cognivora AI</strong></div>
         <button className="new-chat" disabled={snapshot.chats.length >= MAX_CHATS} onClick={() => switchChat(history.newChat)}>+ New chat</button>
         <History history={history} snapshot={snapshot} onSwitch={switchChat} />
+        <Personalization preferences={preferences} snapshot={settings} onPrompt={text => {
+          if (question.trim() && !window.confirm("Replace your current draft with this template?")) return
+          setQuestion(text); input.current?.focus()
+        }} />
         <p className="side-note">Local demo workspace<br />No API key required</p>
         <a className="maintainer" href="https://github.com/brajesh31-dev">Brajesh Kumar</a>
       </aside>
