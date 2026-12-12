@@ -19,7 +19,7 @@
   <a href="#documentation">Documentation</a>
 </p>
 
-> **Local demonstration only.** Responses are predefined illustrations, not live generative AI. No Gemini credential, live backend, model invocation or cloud synchronization is required. GitHub Pages deployment and the v1.0.0 release have not yet been verified or published.
+> **Local demonstration only.** Responses are predefined illustrations, not live generative AI. No Gemini credential, live backend, model invocation or cloud synchronization is required. [Open the verified live demo](https://brajesh31-dev.github.io/Cognivora-AI/) · [Download v1.0.0](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0).
 
 ## Overview
 
@@ -32,7 +32,7 @@ The project separates interface state, request execution, local history, respons
 | Conversation library | Up to 20 independent chats, 100 turns per chat |
 | Prompt library | 15 templates across five categories |
 | Appearance | Dark, light and system; three chat text sizes |
-| Automated unit tests | 56 tests across five suites, verified at the Phase 11 checkpoint |
+| Automated unit tests | 56 JavaScript tests across five suites, plus 12 defensive scanner tests |
 | Browser coverage | Two full interaction viewports and five targeted layout/accessibility viewports |
 | Runtime | React, Vite, Tailwind CSS; static frontend |
 | Persistence | Explicit opt-in, separate history and preferences records |
@@ -217,24 +217,26 @@ The public demo does not call a model endpoint or send prompts to external servi
 | Preference storage | Independent opt-in; theme, size and known template IDs only |
 | External requests | No model calls in the shipped demo |
 
-The original archive remains private. Its exposed credential was removed from a private working copy; revocation or rotation was confirmed by the maintainer, not independently tested. See [source and security boundaries](docs/SOURCE_AND_SECURITY.md) and [license scope](LICENSE_SCOPE.md). Dependency audit, current-tree and artifact credential-pattern checks and native CodeQL have been verified at the Phase 15 checkpoint. See [security verification](docs/SECURITY_VERIFICATION.md). Fresh exact-revision native alert clearance and deployment verification remain required.
+The original archive remains private. Its exposed credential was removed from a private working copy; revocation or rotation was confirmed by the maintainer, not independently tested. See [source and security boundaries](docs/SOURCE_AND_SECURITY.md) and [license scope](LICENSE_SCOPE.md). Dependency audit, current-tree and artifact credential-pattern checks and native CodeQL have been verified at the Phase 15 checkpoint. See [security verification](docs/SECURITY_VERIFICATION.md). At v1.0.0, both prior native CodeQL findings were reported closed as fixed; Dependabot and native secret scanning showed no findings. Fresh review is required for future releases.
 
 ## Verification
 
-The Phase 11 checkpoint [b242579](https://github.com/brajesh31-dev/Cognivora-AI/commit/b2425799e3c1ca6fb2a0a3cafde64a013dbd32ed) passed [CI run 48876662361](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48876662361).
+The [v1.0.0 release](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0) was published December 12, 2026 at commit `f2ed65b1fd51073397bc3a450d6d5defc87a4e14`. [CI](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411039), [native CodeQL](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411185) and [Pages deployment](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48899236404) all passed on that revision. Both generated source archive formats were audited against the 66 tracked blobs, as recorded in the release evidence.
 
-| Unit suite | Tests at checkpoint |
+| Unit suite | Tests at release |
 | --- | ---: |
 | Provider | 14 |
 | Conversation engine | 12 |
 | History | 10 |
 | Markdown | 10 |
 | Preferences | 10 |
-| Total | 56 |
+| JavaScript total | 56 |
+| Defensive scanner (Python) | 12 |
+| Combined total | 68 |
 
-Full interaction checks cover 1440 × 900 and 390 × 844. Targeted responsive and accessibility checks also exercise 768 × 1024, 320 × 568 and 667 × 375. These are local production-build Chromium checks, not a live deployment audit or comprehensive WCAG certification.
+Full interaction checks cover 1440 × 900 and 390 × 844. Targeted responsive and accessibility checks also exercise 768 × 1024, 320 × 568 and 667 × 375. The staged and live production-build checks passed at the actual Pages entry path, including live asset hash matching. These targeted checks are not comprehensive WCAG certification.
 
-For the current revision, see the [CI workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml). Earlier checkpoint evidence is not a substitute for exact-revision verification.
+The release tag and deployed artifact remain pinned to the release revision; later documentation-only changes on main do not redeploy or change the tag. For the current revision, see the [CI workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml). Earlier checkpoint evidence is not a substitute for exact-revision verification.
 
 ## Documentation
 
@@ -247,7 +249,7 @@ Browse the [complete documentation index](docs/README.md).
 | [Data formats](docs/DATA_FORMATS.md) | Versioned local storage and export |
 | [Development](docs/DEVELOPMENT.md) | Setup and maintenance |
 | [Testing](docs/TESTING.md) | Reproduction and verification evidence |
-| [Deployment](docs/DEPLOYMENT.md) | Planned static hosting and release acceptance |
+| [Deployment](docs/DEPLOYMENT.md) | Verified static hosting and future release acceptance |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Operational FAQ |
 | [Conversation engine](docs/CONVERSATIONS.md) | State transitions and controls |
 | [History](docs/HISTORY.md) | Local storage, export and deletion |
@@ -272,7 +274,7 @@ Browse the [complete documentation index](docs/README.md).
 
 ## Roadmap
 
-The frontend conversation, history, formatting, personalization and targeted accessibility phases are implemented. Comprehensive technical documentation is available. Repository governance guidance is in place. Security automation and initial repository metadata are in place. An Actions-only publishing workflow is prepared; exact-revision security clearance, verified live Pages and final release verification remain required. Live generative AI is outside the approved public demonstration scope.
+All 18 development and release phases are complete for the credential-free v1.0.0 demonstration. See the [completed phase tracker](docs/RELEASE_STATUS.md). Future changes follow the documented verification and publication gates. Live generative AI is outside the approved public demonstration scope.
 
 ## Community and maintenance
 
@@ -283,7 +285,7 @@ The frontend conversation, history, formatting, personalization and targeted acc
 | [Security](SECURITY.md) | Responsible vulnerability reporting |
 | [Support](SUPPORT.md) | Safe troubleshooting and help |
 | [Governance](GOVERNANCE.md) | Single-main workflow and release gates |
-| [Changelog](CHANGELOG.md) | Unreleased development record |
+| [Changelog](CHANGELOG.md) | Versioned release and development record |
 | [Dependency licensing](docs/DEPENDENCY_LICENSING.md) | Distribution review and notices |
 
 ## Maintainer and license
