@@ -21,4 +21,4 @@ The public repository uses original local vector artwork documented in the [bran
 
 ## Current status
 
-The root MIT text and [scope statement](../LICENSE_SCOPE.md) are in place. A complete built-artifact dependency-notice review is still a release gate. Do not infer that the dependency tree is entirely MIT or that a vulnerability scan establishes legal compliance. Record actual evidence in release preparation.
+The root MIT text and [scope statement](../LICENSE_SCOPE.md) are in place. The v1.0.0 production build generated distribution notices for React 19.3.1, React DOM 19.3.1, Scheduler 0.28.0 and Tailwind CSS 4.3.5. The release record confirms the reviewed static build and both source archive audits. Repeat distribution review for future releases. Do not infer that the dependency tree is entirely MIT or that a vulnerability scan establishes legal compliance. Record actual evidence in release preparation.
