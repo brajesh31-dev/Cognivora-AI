@@ -26,7 +26,7 @@ Issues provide the record of proposed changes, reproduction evidence and design 
 
 ## Release and change records
 
-Use semantic version identifiers for releases. The current manifest is a pre-release development baseline at 0.1.0; a v1.0.0 tag is planned, not published. Record notable changes under Unreleased in [CHANGELOG.md](CHANGELOG.md). Publish release notes only after all applicable gates are verified. Do not move an already published tag to disguise a later change. Keep deployment and release metadata consistent.
+Use semantic version identifiers for releases. The [v1.0.0 tag](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0) is published and pinned to `f2ed65b1fd51073397bc3a450d6d5defc87a4e14`. The tagged manifest retains development version 0.1.0; the Git tag is the release identifier. Do not rewrite the tag or retroactively change application files to align metadata. Record notable changes under Unreleased in [CHANGELOG.md](CHANGELOG.md). Publish release notes only after all applicable gates are verified. Do not move an already published tag to disguise a later change. Keep deployment and release metadata consistent.
 
 If a check fails, record the specific failure, fix it and rerun against final main. Do not claim missing native security settings, browser inspections or publication actions succeeded. The maintainer can postpone publication when required evidence is missing.
 
