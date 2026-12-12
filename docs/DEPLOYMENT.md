@@ -1,12 +1,14 @@
-# Deployment plan
+# Deployment and verification
 
 ## Current status
 
-The Actions-only deployment workflow is prepared. A public GitHub Pages deployment and published release are not yet verified. Do not mark the site live or release-ready until its exact deployment run succeeds, including the live checks.
+The [v1.0.0 release](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0) and [live Pages demo](https://brajesh31-dev.github.io/Cognivora-AI/) are verified and pinned to `f2ed65b1fd51073397bc3a450d6d5defc87a4e14`. [Pages 48899236404](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48899236404) passed stage, deploy and live jobs after [CI](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411039) and [native CodeQL](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411185) passed on the same revision. The homepage points to the verified URL.
+
+The live job matched staged hashes and passed desktop/mobile Chromium. Both generated source archive formats were audited against 66 tracked blobs per release evidence. Subsequent documentation-only commits do not alter the published tag or deployed artifact, and do not require redeployment.
 
 ## Target
 
-GitHub Pages is the preferred host because the approved demonstration consists entirely of static client assets. No Render server or database is needed. Vite is configured with base './' for a repository subpath. The anticipated project URL is https://brajesh31-dev.github.io/Cognivora-AI/; availability must be verified before adding it as a live link in repository metadata.
+GitHub Pages is the preferred host because the approved demonstration consists entirely of static client assets. No Render server or database is needed. Vite is configured with base './' for a repository subpath. The verified project URL is https://brajesh31-dev.github.io/Cognivora-AI/.
 
 ## Build and preflight
 
@@ -37,4 +39,4 @@ The source-package audit uses git archive for exact HEAD and verifies every memb
 
 If the deployment fails, inspect the Pages workflow build/upload/deploy jobs and settings. Correct the smallest defect, then build and verify the new exact main revision. If a live regression occurs, redeploy a known-cleared revision or temporarily disable publishing as appropriate; do not expose the original ZIP or sensitive files as a workaround. Retain tag integrity if a release is already published.
 
-The final v1.0.0 release requires passing exact-SHA CI, security checks, verified live Pages, accurate release notes and reviewed assets. A real AI backend is out of scope; static Pages cannot keep model credentials secret. See [provider requirements](PROVIDERS.md) and [source boundaries](SOURCE_AND_SECURITY.md).
+The v1.0.0 release passed the defined gates. Future releases require exact-SHA CI, security checks, verified live Pages, accurate release notes and reviewed assets. A real AI backend is out of scope; static Pages cannot keep model credentials secret. See [provider requirements](PROVIDERS.md) and [source boundaries](SOURCE_AND_SECURITY.md).
