@@ -4,6 +4,10 @@ Notable changes to the independently written Cognivora AI demonstration are reco
 
 ## Unreleased
 
+- Post-release documentation synchronization only; no application, tag or deployment changes.
+
+## v1.0.0 — 2026-12-12
+
 ### Added
 
 - Credential-free React workspace with validated local provider and optional disabled backend adapter contract.
@@ -24,6 +28,13 @@ Notable changes to the independently written Cognivora AI demonstration are reco
 - Separate memory-first history and preferences with explicit persistence controls.
 - Private supplied archive remains outside public distribution; existing third-party terms remain applicable.
 
-### Verification and outstanding gates
+### Fixed
 
-The Phase 13 checkpoint passed 56 unit tests, ESLint, production build and local Chromium checks. See [testing](docs/TESTING.md) and current CI for exact revision results. Full security scanning, Pages deployment, live-site verification and the final v1.0.0 release remain pending. No live generative AI capability is claimed.
+- Replaced the two flagged URL-substring checks with conservative artifact detection and added 12 defensive scanner tests. The release record confirms both CodeQL findings closed as fixed.
+
+### Verification and publication
+
+- Published [v1.0.0](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0) at `f2ed65b1fd51073397bc3a450d6d5defc87a4e14`.
+- Exact-revision [CI](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411039), [CodeQL](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411185) and [Pages](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48899236404) passed. All 68 automated tests passed, including 12 defensive scanner tests.
+- Staged and live Chromium tests and asset hashes passed. The release record confirms both source archives audited against 66 Git blobs and no unresolved native security findings.
+- [Live static demo](https://brajesh31-dev.github.io/Cognivora-AI/). No live model capability is claimed.
