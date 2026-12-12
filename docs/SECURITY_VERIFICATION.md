@@ -30,7 +30,7 @@ Native default CodeQL setup replaces the previously unsuccessful attempt to crea
 
 Phase 15's testing and security automation implementation is complete at this checkpoint. Before deployment and release, inspect the native code-scanning alert list as well as dependency and secret alerts, resolve any outstanding findings and obtain fresh exact-revision CI and CodeQL evidence. No private supplied archive, live model key or external prompt transmission is allowed. A passing scan is not a guarantee of absence of all vulnerabilities.
 
-## Deployment hold — native CodeQL alerts #1 and #2
+## Historical deployment hold — native CodeQL alerts #1 and #2
 
 The maintainer verified two open High findings for incomplete URL substring sanitization in scripts/check_secrets.py on the earlier deployment candidate 33527efc592a58feccd7dcd284736bbba08f69fb. That candidate is not eligible for deployment.
 
@@ -38,6 +38,20 @@ The remediation replaces both URL substring expressions with a conservative lite
 
 Twelve synthetic-fixture regression tests run in CI, including former matches, case variants, misleading URLs, encoded provider names, unrelated static content, existing credential rules, private files and redacted CLI failures. No original credential was accessed. No alert dismissal, suppression, query exclusion or native scanning configuration change is used.
 
-Deployment remains on hold until fresh exact-main CI, source audit, staged artifact and native CodeQL checks pass AND GitHub confirms that both alerts are genuinely fixed, with no unresolved security findings. A successful analysis job alone does not prove alert resolution. Phase 15 security remediation is open; Phase 16 publication is blocked; Phases 17 and 18 remain pending. Do not set native_security_clear or deploy while the alert status is unresolved.
+The hold was lifted for v1.0.0. The maintainer and published release record confirm alerts #1 and #2 closed as fixed, zero open Dependabot alerts and no native secret findings. Native alert lists are not independently accessible through the current connection; closure is attributed to the maintainer and release record.
+
+## Verified v1.0.0 release checkpoint
+
+Released revision: `f2ed65b1fd51073397bc3a450d6d5defc87a4e14`.
+
+| Evidence | Result |
+| --- | --- |
+| [CI 48895411039](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411039) | Passed; 56 JavaScript and 12 defensive scanner tests, dependency audit, source and staged artifact checks |
+| [Native CodeQL 48895411185](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411185) | Passed JavaScript/TypeScript, Python and Actions |
+| Native alert review | Prior findings fixed; no Dependabot or secret findings, per release evidence |
+| [Pages 48899236404](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48899236404) | Stage, deploy and live jobs passed, including exact live hashes and desktop/mobile Chromium |
+| [Release v1.0.0](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0) | Published December 12, 2026; both generated archives audited against 66 blobs per release evidence |
+
+Release gates are closed for that revision. Future releases require fresh review; successful CodeQL execution alone is not proof of an empty alert list. The local demo, production connection policy, private-source exclusion and licensing boundaries remain unchanged.
 
 See [CI](../.github/workflows/ci.yml), [credential scanner](../scripts/check_secrets.py), [notice generator](../scripts/bundle-notices.js), [dependency licensing](DEPENDENCY_LICENSING.md) and [security policy](../SECURITY.md).
