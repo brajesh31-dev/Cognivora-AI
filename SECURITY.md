@@ -2,12 +2,12 @@
 
 ## Supported scope
 
-Cognivora AI currently maintains the independently written, credential-free local demonstration on main. A stable v1.0.0 release has not yet been published. Earlier private supplied archives are not supported public releases. The optional same-origin backend adapter is an unenabled integration contract, not a deployed service.
+Cognivora AI currently maintains the independently written, credential-free local demonstration on main. The stable [v1.0.0 release](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0) was published on December 12, 2026. Earlier private supplied archives are not supported public releases. The optional same-origin backend adapter is an unenabled integration contract, not a deployed service.
 
 | Area | Current policy |
 | --- | --- |
 | Main branch local demonstration | Maintained and eligible for reports |
-| Published release versions | None verified yet |
+| Published release versions | v1.0.0, eligible for reports |
 | Live model services or external accounts | Outside the current demonstration |
 | Private original archive | Excluded from public redistribution |
 
@@ -29,4 +29,4 @@ If a credential is exposed, revoke or rotate it with its provider and review usa
 
 ## Verification and releases
 
-The current CI verifies locked install, lint, unit tests, production build and local Chromium regression. Dependency vulnerability scanning and targeted source/bundle checks are integrated into CI. Native CodeQL and the maintainer's alert observations are recorded in [security verification](docs/SECURITY_VERIFICATION.md). Fresh exact-SHA review of native alerts and live deployment verification remain release gates. A passing test suite is not a guarantee of absence of vulnerabilities. Release only cleared code and artifacts after the [governance](GOVERNANCE.md) acceptance criteria are met.
+The current CI verifies locked install, lint, unit tests, production build and local Chromium regression. Dependency vulnerability scanning and targeted source/bundle checks are integrated into CI. Native CodeQL and the maintainer's alert observations are recorded in [security verification](docs/SECURITY_VERIFICATION.md). The v1.0.0 release passed exact-SHA CI, native CodeQL and live deployment checks. The maintainer and release record confirm both prior findings fixed and no Dependabot or secret findings. Fresh checks remain mandatory for future releases. A passing test suite is not a guarantee of absence of vulnerabilities. Release only cleared code and artifacts after the [governance](GOVERNANCE.md) acceptance criteria are met.
