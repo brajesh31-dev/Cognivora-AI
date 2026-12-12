@@ -23,9 +23,9 @@ Start with the [project README](../README.md) for a capability overview and quic
 | [Provider architecture](PROVIDERS.md) | Local provider and disabled optional backend contract |
 | [Development](DEVELOPMENT.md) | Environment setup, quality loop and maintenance |
 | [Testing](TESTING.md) | Test coverage, commands and CI evidence |
-| [Deployment](DEPLOYMENT.md) | Planned Pages workflow, live acceptance and rollback |
+| [Deployment](DEPLOYMENT.md) | Verified Pages workflow, live acceptance and rollback |
 | [Source and security](SOURCE_AND_SECURITY.md) | Credential handling and source provenance |
-| [Security verification](SECURITY_VERIFICATION.md) | Verified CI, native CodeQL and remaining release gates |
+| [Security verification](SECURITY_VERIFICATION.md) | Verified CI, native CodeQL and release security |
 
 ## Project assets and rights
 
@@ -37,6 +37,6 @@ See [contributing](../CONTRIBUTING.md), [code of conduct](../CODE_OF_CONDUCT.md)
 
 ## Verification status
 
-The Phase 13 checkpoint passed 56 unit tests, lint, locked production build and local Chromium regression. Consult the [CI workflow](https://github.com/brajesh31-dev/Cognivora-AI/actions/workflows/ci.yml) for exact-revision results. Security automation is implemented; fresh native alert review, live Pages and publication are separate gates. Documentation is not proof of deployment or complete accessibility conformance.
+The [v1.0.0 release](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0) passed 68 combined tests, CI, native CodeQL, source audit and staged/live Pages verification at `f2ed65b1fd51073397bc3a450d6d5defc87a4e14`. See the [completed phase tracker](RELEASE_STATUS.md) and [live demo](https://brajesh31-dev.github.io/Cognivora-AI/). Documentation-only revisions have their own CI results; targeted accessibility checks do not establish comprehensive WCAG conformance.
 
 Maintainer: Brajesh Kumar.
