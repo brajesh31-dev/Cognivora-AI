@@ -2,7 +2,7 @@
 
 ## Verified baseline
 
-The Phase 12 checkpoint at commit 139fbb0eed4c0d0c6e44cf7fae716a6cea4a9ceb passed [workflow 48878929973](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48878929973). This is historical evidence; later revisions require their own results.
+The v1.0.0 release at `f2ed65b1fd51073397bc3a450d6d5defc87a4e14` passed [CI](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411039), [CodeQL](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48895411185) and [Pages](https://github.com/brajesh31-dev/Cognivora-AI/actions/runs/48899236404). This evidence applies to the released revision; later revisions require their own results.
 
 | Unit suite | Tests | Scope |
 | --- | ---: | --- |
@@ -11,13 +11,18 @@ The Phase 12 checkpoint at commit 139fbb0eed4c0d0c6e44cf7fae716a6cea4a9ceb passe
 | [History](../tests/history.test.js) | 10 | Chat isolation, search, persistence, invalid records, deletion |
 | [Markdown](../tests/markdown.test.js) | 10 | Blocks, inline tokens, code fidelity, inert text |
 | [Preferences](../tests/preferences.test.js) | 10 | Catalog, filters, validation, opt-in and reset |
-| Total | 56 | Deterministic automated tests |
+| JavaScript total | 56 | Deterministic automated tests |
+| [Defensive scanner](../scripts/test_check_secrets.py) | 12 | Synthetic endpoint and credential fixtures, private file checks and redacted errors |
+| Combined total | 68 | Release tests passed |
 
 ## Reproduce the CI checks
 
 ~~~sh
 npm ci --no-audit --no-fund
 npm ls --all
+npm audit --audit-level=moderate
+python -B -m unittest discover -s scripts -p 'test_check_secrets.py' -v
+python scripts/check_secrets.py
 npm run lint
 npm test
 npm run build
@@ -52,6 +57,6 @@ The full interaction suite checks send, regenerate, stop, retry, edit, history s
 
 The [workflow](../.github/workflows/ci.yml) triggers for main pushes, pull requests targeting main and manual dispatch. It uses read-only repository permissions and disables persisted checkout credentials. A successful run requires locked install, dependency tree validation, lint, unit tests, production build, artifact checks and the local Chromium script. Each stage must succeed on the final commit.
 
-## Release evidence still required
+## Release verification
 
-Full dependency vulnerability analysis, native security scanning, published Pages verification and release artifact review are later gates. Local preview results do not establish a live site. Targeted accessibility checks do not establish comprehensive WCAG compliance. A test count alone is not a security guarantee. See [accessibility](../ACCESSIBILITY.md) and [deployment plan](DEPLOYMENT.md).
+The v1.0.0 staged and live Pages tests passed at the repository subpath; live hashes matched the staged artifact. Both auto-generated source archives were audited against 66 Git blobs per the release record. Future releases require fresh native alert review and source audit. Local preview alone does not establish a live site. Targeted accessibility checks do not establish comprehensive WCAG compliance. See [accessibility](../ACCESSIBILITY.md) and [deployment evidence](DEPLOYMENT.md).
