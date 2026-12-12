@@ -14,7 +14,7 @@ The original ZIP remains unchanged and private. The public implementation is ind
 
 ## Current verification scope
 
-The npm-generated dependency lockfile is committed; initial Node.js 22 Linux dependency checks, ESLint and the Vite production build passed. The public demo now uses a validated, timeout-bounded provider. The optional same-origin backend adapter is tested using mock responses and is not enabled in the public app. See [provider architecture](PROVIDERS.md). The Phase 12 checkpoint passed local production Chromium regression and targeted responsive/accessibility checks: see [testing evidence](TESTING.md). Full security automation and live deployment remain future verification gates. Do not claim live Gemini service or a published Pages site before verification.
+The npm-generated dependency lockfile is committed; initial Node.js 22 Linux dependency checks, ESLint and the Vite production build passed. The public demo now uses a validated, timeout-bounded provider. The optional same-origin backend adapter is tested using mock responses and is not enabled in the public app. See [provider architecture](PROVIDERS.md). The Phase 12 checkpoint passed local production Chromium regression and targeted responsive/accessibility checks: see [testing evidence](TESTING.md). The v1.0.0 release passed security automation and live Pages verification on `f2ed65b1fd51073397bc3a450d6d5defc87a4e14`. See [security verification](SECURITY_VERIFICATION.md) and [deployment](DEPLOYMENT.md). The published site remains a local demonstration, not a live Gemini service.
 
 ## Phase 03 completion gate
 
