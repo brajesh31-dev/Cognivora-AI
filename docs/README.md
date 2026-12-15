@@ -8,6 +8,7 @@ Start with the [project README](../README.md) for a capability overview and quic
 | --- | --- |
 | [Conversation controls](CONVERSATIONS.md) | Sending, stopping, editing, retrying and regenerating |
 | [History management](HISTORY.md) | Search, pin, rename, export, delete and local saving |
+| [Privacy and local data](PRIVACY.md) | Storage, retention, deletion and how to verify the local-only demo |
 | [Formatting](FORMATTING.md) | Markdown subset, code highlighting and clipboard |
 | [Personalization](PERSONALIZATION.md) | Prompt catalog, favourites, appearance and preferences |
 | [Accessibility](../ACCESSIBILITY.md) | Keyboard, touch, responsive design and verification limitations |
