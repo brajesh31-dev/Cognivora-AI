@@ -11,15 +11,22 @@
   <img src="https://img.shields.io/badge/Vite-7-9070ff?style=flat-square&amp;logo=vite&amp;logoColor=white" alt="Vite 7" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 4" />
 </p>
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#capabilities">Capabilities</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#verification">Verification</a> ·
-  <a href="#documentation">Documentation</a>
-</p>
+> **Local demonstration only.** Responses are predefined illustrations, not live generative AI. No Gemini credential, live backend, model invocation or cloud synchronization is required. [Open the live demo](https://brajesh31-dev.github.io/Cognivora-AI/) · [Download v1.0.0](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0).
 
-> **Local demonstration only.** Responses are predefined illustrations, not live generative AI. No Gemini credential, live backend, model invocation or cloud synchronization is required. [Open the verified live demo](https://brajesh31-dev.github.io/Cognivora-AI/) · [Download v1.0.0](https://github.com/brajesh31-dev/Cognivora-AI/releases/tag/v1.0.0).
+## Contents
+
+- [Overview](#overview)
+- [Capabilities](#capabilities)
+  - [Conversation experience](#conversation-experience)
+  - [Organize your workspace](#organize-your-workspace)
+  - [Developer-oriented responses](#developer-oriented-responses)
+  - [Prompt library](#prompt-library)
+  - [Presentation and accessibility](#presentation-and-accessibility)
+- [Quick start](#quick-start)
+- [Architecture](#architecture)
+- [Privacy and storage](docs/PRIVACY.md)
+- [Verification](#verification)
+- [Documentation](#documentation)
 
 ## Overview
 
