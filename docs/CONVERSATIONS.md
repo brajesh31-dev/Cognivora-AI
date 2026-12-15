@@ -25,4 +25,4 @@ Enter submits a question; Shift+Enter inserts a new line. Escape in the composer
 
 ## Verification
 
-Run npm test, npm run lint and npm run build. The conversation tests use injected deterministic or deferred providers to exercise ordering, validation, duplicate submissions, cancellation, retry, late replies, regeneration, editing, subscriptions and the 100-turn boundary. The browser check exercises the built interface in local Chromium at desktop and mobile sizes. A live Pages deployment and a full independent accessibility audit are separate future gates.
+Run npm test, npm run lint and npm run build. The conversation tests use injected deterministic or deferred providers to exercise ordering, validation, duplicate submissions, cancellation, retry, late replies, regeneration, editing, subscriptions and the 100-turn boundary. The browser check exercises the built interface in local Chromium at desktop and mobile sizes. Use the [live Pages demo](https://brajesh31-dev.github.io/Cognivora-AI/) or the [local workspace walkthrough](LOCAL_WORKSPACE_WALKTHROUGH.md) to inspect the deployed behavior. A full independent accessibility audit remains separate.
