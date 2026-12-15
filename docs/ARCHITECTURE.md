@@ -48,6 +48,21 @@ The root component creates history and preference stores through lazy React stat
 
 Switching chats stops the previous request. Each request holds a separate AbortController and identity; a stopped or superseded request cannot update the current turn. Only the most recent turn can be edited, retried or regenerated. There is no background generation, streaming or branching transcript history.
 
+## Conversation lifecycle
+
+~~~mermaid
+stateDiagram-v2
+    [*] --> Pending: Send latest prompt
+    Pending --> Complete: Valid reply for current request
+    Pending --> Stopped: Stop or switch chats
+    Pending --> Failed: Provider failure or timeout
+    Complete --> Pending: Regenerate or edit latest prompt
+    Stopped --> Pending: Retry or edit latest prompt
+    Failed --> Pending: Retry or edit latest prompt
+~~~
+
+A late result cannot overwrite the active turn after its request identity has been retired. Persisted **pending** turns restore as **stopped**; a browser reload does not restart work. A saved snapshot contains conversation data, not a controller, timer, clipboard state, or active credentials. See [privacy and local data](PRIVACY.md) for the distinction between memory, browser storage and exported files.
+
 ## Data and trust boundaries
 
 User prompts and stored browser records are untrusted. The provider controller limits prompts and replies; the history parser validates stored schemas and normalizes pending turns to stopped. The renderer uses React text children, not raw HTML injection. The optional backend adapter is not wired to the UI. The browser record is neither encrypted nor account-bound.
